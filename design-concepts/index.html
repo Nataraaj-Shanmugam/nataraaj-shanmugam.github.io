@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio concepts · Nataraaj Shanmugam</title>
+<meta name="description" content="Three portfolio design concepts built on the same facts, for comparison. Exploration round, December 2026.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/icons/ns-logo.png">
+<style>
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #1b1d23;
+  --muted: #545a66;
+  --line: #e3e3de;
+  --accent: #1f4ed8;
+  --focus: #1f4ed8;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 16px; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+header.top { padding: 56px 0 28px; }
+.kicker { font: 500 13px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 700; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 64ch; margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.concepts { display: grid; gap: 28px; padding: 28px 0 8px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.card .shots { position: relative; background: #eef0f3; border-right: 1px solid var(--line); padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; align-items: end; }
+.card .shots img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #d9dce2; background: #fff; box-shadow: 0 8px 24px rgba(20, 28, 45, .10); }
+.card .shots .m { align-self: end; }
+.card .body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 14px; }
+.card .label { font: 500 13px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.card h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.card .idea { margin: 0; color: var(--ink); }
+.card dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 15px; }
+.card dt { color: var(--muted); font-weight: 600; }
+.card dd { margin: 0; }
+.open {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ink); color: #fff; text-decoration: none;
+  padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 16px;
+}
+.open:hover { background: #2c3140; }
+.open span[aria-hidden] { transition: transform .2s; }
+.open:hover span[aria-hidden] { transform: translateX(3px); }
+section.notes { padding: 36px 0 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; }
+.note h2 { font-size: 20px; margin: 0 0 10px; }
+.note p, .note li { color: var(--muted); }
+.note p { margin: 0 0 10px; }
+.note ol, .note ul { margin: 0; padding-left: 20px; }
+.note li { margin: 4px 0; }
+.note code { font: 500 14px/1.4 "IBM Plex Mono", ui-monospace, monospace; background: #f1f2f4; padding: 2px 6px; border-radius: 6px; color: var(--ink); word-break: break-word; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 15px; }
+@media (max-width: 900px) {
+  .card { grid-template-columns: 1fr; }
+  .card .shots { border-right: 0; border-bottom: 1px solid var(--line); }
+  section.notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  header.top { padding-top: 36px; }
+  .card .shots { grid-template-columns: minmax(0, 1fr) 84px; padding: 14px; gap: 10px; }
+  .card .body { padding: 20px; }
+  .card dl { grid-template-columns: 1fr; gap: 2px; }
+  .card dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#concepts">Skip to the concepts</a>
+<header class="top wrap">
+  <p class="kicker">Exploration round · December 2026</p>
+  <h1>Three portfolio concepts, one set of facts</h1>
+  <p class="lede">Each concept tells the same story for recruiters and hiring managers first, clients second: <strong>an SDET who builds AI-enabled test engineering systems</strong>, works hands-on with Claude, ships testing tools people can try, and works like an architect. They differ in layout, navigation, storytelling, typography, colour and use of 3D. Pick a direction; the final redesign comes after your choice.</p>
+</header>
+
+<main id="concepts" class="wrap">
+  <div class="concepts">
+
+    <article class="card" aria-labelledby="a-title">
+      <div class="shots">
+        <img src="assets/previews/concept-a-desktop.jpg" width="1200" height="750" alt="Concept A at desktop width: hero with the exploded 3D drawing of the Claude system" loading="lazy" decoding="async">
+        <img class="m" src="assets/previews/concept-a-mobile.jpg" width="390" height="844" alt="Concept A at phone width" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="label">Concept A</p>
+        <h2 id="a-title">Blueprint</h2>
+        <p class="idea" data-idea="a">The portfolio as an architect's drawing set: the Claude system is the hero drawing, each tool is a spec sheet, and the way of working is a process drawing.</p>
+        <dl>
+          <dt>Leads with</dt><dd>The system (Claude plugins, skills and agents)</dd>
+          <dt>Navigation</dt><dd>Numbered drawing index in a left rail</dd>
+          <dt>Type</dt><dd>IBM Plex Sans and IBM Plex Mono</dd>
+          <dt>Colour</dt><dd>Drafting paper, navy ink, cobalt lines</dd>
+          <dt>3D</dt><dd>Exploded isometric stack of the system's layers</dd>
+        </dl>
+        <a class="open" href="concept-a.html">Open concept A <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="b-title">
+      <div class="shots">
+        <img src="assets/previews/concept-b-desktop.jpg" width="1200" height="750" alt="Concept B at desktop width: hero with three tool cards fanned in 3D" loading="lazy" decoding="async">
+        <img class="m" src="assets/previews/concept-b-mobile.jpg" width="390" height="844" alt="Concept B at phone width" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="label">Concept B</p>
+        <h2 id="b-title">Product Studio</h2>
+        <p class="idea" data-idea="b">A bright studio of tools you can try: the first screen puts the three tools in your hands, each tool gets a chapter, and the Claude system is the engine room.</p>
+        <dl>
+          <dt>Leads with</dt><dd>The tools, with try-it links up front</dd>
+          <dt>Navigation</dt><dd>Floating pill bar and a tool switcher</dd>
+          <dt>Type</dt><dd>Bricolage Grotesque and Inter</dd>
+          <dt>Colour</dt><dd>Warm white with each product's own colour</dd>
+          <dt>3D</dt><dd>Fanned product cards and devices that straighten as you scroll</dd>
+        </dl>
+        <a class="open" href="concept-b.html">Open concept B <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="c-title">
+      <div class="shots">
+        <img src="assets/previews/concept-c-desktop.jpg" width="1200" height="750" alt="Concept C at desktop width: editorial hero with a table of contents" loading="lazy" decoding="async">
+        <img class="m" src="assets/previews/concept-c-mobile.jpg" width="390" height="844" alt="Concept C at phone width" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="label">Concept C</p>
+        <h2 id="c-title">Field Notes</h2>
+        <p class="idea" data-idea="c">An editorial long-read of numbered case files, each told as Start, Shape, Stabilize and Hand over, with margin notes that cite the source of every claim.</p>
+        <dl>
+          <dt>Leads with</dt><dd>The way of working, then the case files</dd>
+          <dt>Navigation</dt><dd>Table of contents and a reading-progress bar</dd>
+          <dt>Type</dt><dd>Fraunces and Public Sans</dd>
+          <dt>Colour</dt><dd>Warm paper, ink, deep teal</dd>
+          <dt>3D</dt><dd>One turning ring that shows the review-and-healing loop</dd>
+        </dl>
+        <a class="open" href="concept-c.html">Open concept C <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="notes" aria-label="Notes">
+    <div class="note">
+      <h2>Facts and open questions</h2>
+      <p>All three concepts use only the facts in <a href="CONTENT.md">CONTENT.md</a>, each with its source. Yellow <strong>[CONFIRM]</strong> marks on the pages show where an answer from you is needed; each page has a button to hide them and preview the clean version.</p>
+      <p>The full list of questions is in section 9 of CONTENT.md.</p>
+    </div>
+    <div class="note">
+      <h2>How to preview</h2>
+      <ol>
+        <li>Check out the branch: <code>git fetch origin V3_DesignRevamp &amp;&amp; git checkout V3_DesignRevamp</code></li>
+        <li>Open <code>design-concepts/index.html</code> in a browser (double-click works, no server or build needed), or run <code>python3 -m http.server 8080</code> in the repository root and open <code>http://localhost:8080/design-concepts/</code>.</li>
+        <li>Try each page at phone width too (browser dev tools, 360–390 px).</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Portfolio concepts for Nataraaj Shanmugam · exploration only, not linked from the live site · fonts are bundled locally (SIL Open Font License, see <code>assets/fonts</code>).</div>
+</footer>
+</body>
+</html>
