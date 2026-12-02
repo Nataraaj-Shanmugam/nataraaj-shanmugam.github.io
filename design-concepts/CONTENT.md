@@ -316,3 +316,28 @@ Shown briefly, with no AI or Claude wording next to any employer.
   sites and the live cURLCraft app in a browser. The session's network policy blocks them
   (proxy 403). Store details come from the repositories (`TS` STORE_LISTING.md, `ST` README); the
   cURLCraft production URL and status come from the Vercel connection.
+
+---
+
+## 10. Round 2 (`portfolio.html`): new copy lines and their sources
+
+Round 2 uses the same facts as round 1, written shorter. Lines that are new or reworded:
+
+| Line on the page | Source |
+|---|---|
+| Hero: "Hands-on with Claude plugins, skills, agents and MCP. I take test systems from first idea to a clean handover." | `USER` (Claude skills); section 6 evidence (start to hand over) |
+| Approach: "From a blank page to a clean handover." / "I start the system, shape it, stabilize it and hand it over with clear documentation. Then I move to the next challenge." | `USER` (how you work), backed by section 6 |
+| Approach step "Hand over": "TestSnapper ships with developer, onboarding, test plan and release guides." | `TS` repository |
+| Claude system note: "Plugins, skills and agents I work with every day in my professional role, described here at a general level. No internal code, prompts or data are shown." | `USER` |
+| Claude system job tiles: "Writes test cases", "Develops automated tests", "Repairs broken tests", "At custom-framework level" | `USER` |
+| Claude system, API row: "Part of the same system" | `USER` (system works across web, mobile and API) |
+| Experience summary: "Large end-to-end suites, BDD and TDD frameworks, and QA functions built from scratch." | `SITE` experience.json |
+| SpliceTap "What I did": "Built it as the only committer, then ran a seven-angle review and worked through every finding before release." | `GIT`, `ST` FINDINGS.md (53 fixed, 4 declined with reasons) |
+| Recommendation (Praveen Krishnamoorthy): "Nataraaj has a unique ability to break down complex concepts into clear, actionable thinking." | `SITE` data/Testimonials.json (verbatim). Used instead of the round 1 excerpt, which contains an em-dash |
+| Recommendation (Lakshminarayanan Ganesan), shortened: "His contributions are not limited to quality assurance; he plays a key role in project and people management." | `SITE` data/Testimonials.json (verbatim, first half) |
+
+Design rules followed in round 2 come from the repository's own skills
+(`.claude/skills/design-taste-frontend`, `.claude/skills/high-end-visual-design`): Geist type, one accent
+colour (the NS logo blue, #0866C1), Phosphor Light icons, no em-dashes, at most three small labels
+above headings, no scroll listeners, and review notes hidden until switched on. Light theme only, as
+you asked; the skills' dark-mode rule was not applied.

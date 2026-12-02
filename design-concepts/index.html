@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio concepts · Nataraaj Shanmugam</title>
+<title>Portfolio design · Nataraaj Shanmugam</title>
 <meta name="description" content="Three portfolio design concepts built on the same facts, for comparison. Exploration round, December 2026.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/icons/ns-logo.png">
@@ -39,6 +39,8 @@ h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02
 .lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 64ch; margin: 0; }
 .lede strong { color: var(--ink); font-weight: 600; }
 .concepts { display: grid; gap: 28px; padding: 28px 0 8px; }
+.card.featured { border-color: #b9cfe9; box-shadow: 0 30px 70px -40px rgba(16, 40, 80, .35); }
+.round-head { margin: 28px 0 -6px; font-size: 20px; color: var(--muted); font-weight: 600; letter-spacing: -.01em; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -94,13 +96,35 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
 <body>
 <a class="skip" href="#concepts">Skip to the concepts</a>
 <header class="top wrap">
-  <p class="kicker">Exploration round · December 2026</p>
-  <h1>Three portfolio concepts, one set of facts</h1>
-  <p class="lede">Each concept tells the same story for recruiters and hiring managers first, clients second: <strong>an SDET who builds AI-enabled test engineering systems</strong>, works hands-on with Claude, ships testing tools people can try, and works like an architect. They differ in layout, navigation, storytelling, typography, colour and use of 3D. Pick a direction; the final redesign comes after your choice.</p>
+  <p class="kicker">Round 2 · December 2026</p>
+  <h1>The portfolio, designed</h1>
+  <p class="lede">Round 1 read like product documentation. Round 2 is a design-led portfolio built with the design skills in this repository: <strong>you first, your work shown big and visual</strong>, short case studies with the full detail one click away, and review notes hidden until you switch them on. The round 1 concepts stay below for reference.</p>
 </header>
 
 <main id="concepts" class="wrap">
   <div class="concepts">
+
+    <article class="card featured" aria-labelledby="p-title">
+      <div class="shots">
+        <img src="assets/previews/portfolio-desktop.jpg" width="1200" height="750" alt="Round 2 portfolio at desktop width: headline, three product screens in 3D, and the tools strip" loading="lazy" decoding="async">
+        <img class="m" src="assets/previews/portfolio-mobile.jpg" width="390" height="844" alt="Round 2 portfolio at phone width" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="label">Round 2</p>
+        <h2 id="p-title">Designed portfolio</h2>
+        <p class="idea">Soft, light and design-led: a 3D cascade of your real tool screens in the hero, the Claude system as a bento with a turning review-and-healing loop, and each tool as a large panel with a full case study on demand.</p>
+        <dl>
+          <dt>Leads with</dt><dd>You: headline, role, and your work in 3D</dd>
+          <dt>Navigation</dt><dd>Floating island bar; menu overlay on phones</dd>
+          <dt>Type</dt><dd>Geist and Geist Mono</dd>
+          <dt>Colour</dt><dd>Silver-white with one accent, your logo blue</dd>
+          <dt>3D</dt><dd>Hero screen cascade and the review-and-healing ring</dd>
+        </dl>
+        <a class="open" href="portfolio.html">Open the portfolio <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <h2 class="round-head">Round 1 concepts</h2>
 
     <article class="card" aria-labelledby="a-title">
       <div class="shots">
@@ -167,7 +191,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   <section class="notes" aria-label="Notes">
     <div class="note">
       <h2>Facts and open questions</h2>
-      <p>All three concepts use only the facts in <a href="CONTENT.md">CONTENT.md</a>, each with its source. Yellow <strong>[CONFIRM]</strong> marks on the pages show where an answer from you is needed; each page has a button (bottom right, once you scroll past the first screen) to hide them and preview the clean version.</p>
+      <p>Every page uses only the facts in <a href="CONTENT.md">CONTENT.md</a>, each with its source. In round 2, the <strong>Review notes</strong> button (bottom left, after the first screen) shows the [CONFIRM] questions; they are hidden by default. Round 1 pages show them by default.</p>
       <p>The full list of questions is in section 9 of CONTENT.md.</p>
     </div>
     <div class="note">
