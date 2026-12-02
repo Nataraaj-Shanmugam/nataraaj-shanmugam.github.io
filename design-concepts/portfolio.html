@@ -526,6 +526,12 @@ dialog.case::backdrop { background: rgba(233, 235, 239, .72); -webkit-backdrop-f
   .js .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
   .nav-wrap, .review-toggle, .menu { display: none !important; }
 }
+
+/* Phones: keep the review button small so it never covers reading text */
+@media (max-width: 560px) {
+  .review-toggle { padding: 4px; }
+  .review-toggle > span:not(.count) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -980,13 +986,13 @@ dialog.case::backdrop { background: rgba(233, 235, 239, .72); -webkit-backdrop-f
   <div class="wrap">
     <span>© 2026 Nataraaj Shanmugam, Bengaluru</span>
     <nav aria-label="Footer">
-      <a href="index.html">All concepts</a>
+      <a href="index.html">All styles</a>
       <a href="CONTENT.md">Facts and sources</a>
     </nav>
   </div>
 </footer>
 
-<button class="review-toggle" type="button" id="review-toggle" aria-pressed="false"><span class="count" id="review-count">0</span><span>Review notes</span></button>
+<button class="review-toggle" type="button" id="review-toggle" aria-pressed="false" aria-label="Review notes"><span class="count" id="review-count">0</span><span>Review notes</span></button>
 
 <!-- CASE STUDY: TestSnapper -->
 <dialog class="case" id="case-testsnapper" aria-labelledby="dts-title">

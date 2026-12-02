@@ -341,3 +341,14 @@ Design rules followed in round 2 come from the repository's own skills
 colour (the NS logo blue, #0866C1), Phosphor Light icons, no em-dashes, at most three small labels
 above headings, no scroll listeners, and review notes hidden until switched on. Light theme only, as
 you asked; the skills' dark-mode rule was not applied.
+
+### Styles 2 and 3 (`portfolio-bold.html`, `portfolio-editorial.html`)
+
+Same copy as style 1 (`portfolio.html`), laid out differently. Extra lines:
+
+| Line on the page | Source |
+|---|---|
+| Style 2 info strip: "Lead SDET", "11+ years in test automation", "Open to AI SDET Architect roles" | Section 1 |
+| Style 2 cube faces: "Generate test cases", "Automate web, mobile and API tests", "Heal broken tests", "Review pull requests" | `USER` (the four jobs of the Claude system) |
+| Style 3 standfirst: "Two Chrome extensions and a web app, each taken from a first commit to the Chrome Web Store or production." | `GIT`, `VERCEL`, `TS`, `ST` |
+| Style 3 print captions ("The review page after a recording.", "The toolbar popup.", "Generated test code, POJOs and pom.xml.", "Paste a cURL command.", "The rule editor over a demo page.", "Six demo rules.") | What each screenshot shows (section 3) |
