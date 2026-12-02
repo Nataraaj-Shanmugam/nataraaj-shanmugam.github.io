@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nataraaj Shanmugam · Blueprint (Concept A)</title>
+<meta name="description" content="Concept A, Blueprint: Nataraaj Shanmugam, Lead SDET who builds AI-enabled test engineering systems with Claude, and testing tools you can try.">
+<!--
+  CONCEPT A · "Blueprint: the architect's drawing set"
+  Idea: the portfolio reads like a clean set of engineering drawings. Systems first:
+  the hero drawing is the Claude test-engineering system as an exploded axonometric model,
+  each project is a spec sheet, the method is a process drawing.
+  Fonts: IBM Plex Sans + IBM Plex Mono, vendored in assets/fonts (OFL). No libraries.
+  3D: CSS 3D transforms only. Falls back to a flat layered diagram with ?no3d=1, when
+  preserve-3d is unsupported, or on any error. Reduced motion: static exploded view.
+  Facts and sources: CONTENT.md.
+-->
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var no3d = false;
+    try {
+      no3d = /(^|[?&])no3d=1(&|$)/.test(location.search) ||
+        !(window.CSS && CSS.supports && CSS.supports('transform-style', 'preserve-3d'));
+    } catch (e) { no3d = true; }
+    if (no3d) d.classList.add('no-3d');
+    try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced'); } catch (e) {}
+  })();
+</script>
+<style>
+@font-face { font-family: "Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #F6F8FB;
+  --sheet: #FFFFFF;
+  --grid-minor: #EDF1F7;
+  --grid-major: #E1E8F2;
+  --ink: #10213F;
+  --ink-2: #33435F;
+  --muted: #55657E;
+  --line: #C8D2E2;
+  --line-soft: #DCE3EE;
+  --cobalt: #1F4ED8;
+  --cobalt-ink: #1A43BD;
+  --cobalt-pale: #E6EDFF;
+  --cobalt-soft: #F1F5FF;
+  --cobalt-mid: #A9BDF7;
+  --orange: #D9480F;
+  --orange-ink: #B53C0C;
+  --confirm-bg: #FFE9A8;
+  --confirm-line: #B7791F;
+  --confirm-ink: #4A3000;
+  --dash: #A8661A;
+  --rail-w: 248px;
+  --sans: "Plex Sans", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Plex Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow: 0 1px 0 rgba(16, 33, 63, .04), 0 10px 30px -18px rgba(16, 33, 63, .22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html.reduced { scroll-behavior: auto; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cobalt-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--orange-ink); }
+:focus-visible { outline: 2.5px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+button { font: inherit; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+.mono { font-family: var(--mono); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: #fff; padding: 10px 14px; font-family: var(--mono); font-size: 14px;
+  text-decoration: none; border-radius: 2px;
+}
+.skip:focus { top: 12px; color: #fff; }
+
+/* ---------- CONFIRM marks ---------- */
+mark.confirm {
+  background: var(--confirm-bg);
+  color: var(--confirm-ink);
+  border: 1px dashed var(--confirm-line);
+  border-radius: 3px;
+  padding: 0 .38em;
+  font-family: var(--mono);
+  font-size: .78em;
+  line-height: 1.5;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hide-confirm mark.confirm, .hide-confirm .confirm-only { display: none !important; }
+.confirm-toggle {
+  position: fixed; right: 14px; bottom: 14px; z-index: 60;
+  font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+  background: #fff; color: var(--confirm-ink);
+  border: 1px dashed var(--confirm-line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; box-shadow: var(--shadow);
+}
+.confirm-toggle[aria-pressed="true"] { background: var(--confirm-bg); }
+.confirm-toggle:hover { background: #FFF6D9; }
+
+/* ---------- Top bar (narrow) ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 58px; padding: 0 16px;
+  background: rgba(246, 248, 251, .96);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+.topbar .brand b { font-weight: 600; font-size: 16px; white-space: nowrap; }
+.topbar .brand span { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.index-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  color: var(--ink); background: #fff; border: 1px solid var(--ink);
+  border-radius: 2px; padding: 7px 12px; cursor: pointer;
+}
+.index-btn .bars { width: 14px; height: 10px; position: relative; }
+.index-btn .bars::before, .index-btn .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; }
+.index-btn .bars::before { top: 1px; } .index-btn .bars::after { bottom: 1px; }
+
+/* ---------- Drawing index (rail on wide, dropdown on narrow) ---------- */
+.rail { font-family: var(--sans); }
+.rail .rail-brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); }
+.rail .rail-brand img { width: 46px; height: auto; mix-blend-mode: multiply; }
+.rail .rail-brand b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.rail .rail-brand span { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.rail .rail-label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.rail ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rail li { border-bottom: 1px solid var(--line-soft); }
+.rail ol a {
+  display: grid; grid-template-columns: 34px 1fr; align-items: baseline;
+  padding: 9px 8px 9px 10px; text-decoration: none; color: var(--ink-2); font-size: 15px; position: relative;
+}
+.rail ol a .n { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.rail ol a:hover { background: var(--cobalt-soft); color: var(--ink); }
+.rail ol a[aria-current="true"] { color: var(--cobalt-ink); background: var(--cobalt-pale); font-weight: 500; }
+.rail ol a[aria-current="true"] .n { color: var(--cobalt-ink); }
+.rail ol a[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; background: var(--orange); }
+.rail .rail-foot { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+.rail .rail-foot a { color: var(--cobalt-ink); }
+
+@media (min-width: 1100px) {
+  .topbar { display: none; }
+  .rail {
+    position: fixed; inset: 0 auto 0 0; width: var(--rail-w); z-index: 30;
+    display: flex; flex-direction: column; gap: 26px;
+    padding: 26px 20px 22px;
+    background: rgba(246, 248, 251, .94);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .rail .rail-foot { margin-top: auto; }
+  main, .site-foot { margin-left: var(--rail-w); }
+}
+@media (max-width: 1099.98px) {
+  .rail { display: none; }
+  .rail .rail-brand { display: none; }
+  .index-open .rail {
+    display: block; position: fixed; z-index: 45;
+    top: 66px; left: 12px; right: 12px; max-height: calc(100vh - 84px); overflow-y: auto;
+    background: #fff; border: 1px solid var(--ink); box-shadow: 0 18px 48px -18px rgba(16, 33, 63, .35);
+    padding: 16px;
+  }
+  .index-open .rail .rail-foot { margin-top: 14px; }
+}
+
+/* ---------- Layout ---------- */
+main { display: block; padding: 28px clamp(12px, 3vw, 40px) 40px; }
+.sheet {
+  position: relative;
+  max-width: 1200px; margin: 0 auto 40px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 4vw, 52px) clamp(18px, 4vw, 52px) clamp(28px, 4vw, 52px);
+  scroll-margin-top: 76px;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 1100px) { .sheet { scroll-margin-top: 24px; } }
+/* registration marks */
+.sheet::before, .sheet::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+  border-color: var(--ink); border-style: solid; opacity: .55;
+}
+.sheet::before { top: 7px; left: 7px; border-width: 1.5px 0 0 1.5px; }
+.sheet::after { bottom: 7px; right: 7px; border-width: 0 1.5px 1.5px 0; }
+
+.sheet-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 22px; align-items: end;
+  padding-bottom: 18px; margin-bottom: 30px; border-bottom: 1.5px solid var(--ink);
+}
+.sheet-no { font-family: var(--mono); font-weight: 500; font-size: clamp(44px, 6vw, 76px); line-height: .82; color: var(--cobalt-mid); letter-spacing: -0.04em; margin: 0; }
+.kicker { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); margin: 0 0 8px; }
+.sheet-head h2 { font-size: clamp(28px, 3.4vw, 42px); }
+.title-block { display: grid; grid-template-columns: repeat(3, auto); border: 1px solid var(--ink); margin: 0; font-family: var(--mono); font-size: 11.5px; line-height: 1.35; }
+.title-block > div { padding: 6px 10px; border-left: 1px solid var(--ink); min-width: 0; }
+.title-block > div:first-child { border-left: 0; }
+.title-block dt { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.title-block dd { margin: 0; color: var(--ink); white-space: nowrap; }
+@media (max-width: 860px) {
+  .sheet-head { grid-template-columns: auto minmax(0, 1fr); }
+  .title-block { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .title-block dd { white-space: normal; overflow-wrap: anywhere; }
+}
+
+.label {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cobalt-ink); margin: 0 0 8px;
+}
+.lede { font-size: clamp(18px, 1.6vw, 20px); color: var(--ink-2); max-width: 62ch; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 2px;
+  font-family: var(--mono); font-size: 14px; font-weight: 500; text-decoration: none;
+  color: var(--ink); background: #fff; transition: background-color .15s, color .15s, border-color .15s;
+}
+.btn:hover { background: var(--cobalt-soft); color: var(--ink); }
+.btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn.primary:hover { background: #1739A6; border-color: #1739A6; color: #fff; }
+.btn .arr { font-family: var(--sans); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Hero ---------- */
+.hero .sheet-head { margin-bottom: 26px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 32px clamp(24px, 3vw, 48px); align-items: start; }
+.who { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; }
+.who img { width: 64px; height: 64px; object-fit: cover; object-position: 50% 18%; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--cobalt-pale); }
+.who .name { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.2; }
+.who .tagline { font-family: var(--mono); font-size: 13.5px; color: var(--ink-2); margin: 2px 0 0; }
+.who .tagline strong { color: var(--cobalt-ink); font-weight: 600; }
+.hero h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600; margin-bottom: 20px; text-wrap: balance; }
+.hero h1 .u { background: linear-gradient(transparent 82%, rgba(31, 78, 216, .22) 82%, rgba(31, 78, 216, .22) 94%, transparent 94%); }
+.nw { white-space: nowrap; }
+.proof { margin: 26px 0 26px; border-top: 1px solid var(--ink); }
+.proof > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.proof dt { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); padding-top: 3px; font-weight: 600; }
+.proof dd { margin: 0; font-size: 16px; color: var(--ink); }
+.proof dd .sub { display: block; color: var(--muted); font-size: 14.5px; }
+.proof dd a { white-space: nowrap; }
+.try-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; font-size: 15px; }
+.method-line { font-family: var(--mono); font-size: 14.5px; letter-spacing: .01em; }
+.method-line .arrow { color: var(--orange-ink); padding: 0 2px; }
+
+/* ---------- Stack figure (3D) ---------- */
+.stack-fig { margin: 0; position: relative; --W: 190px; }
+.stack-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.model { position: relative; height: calc(var(--W) * 2.55); perspective: 1500px; perspective-origin: 50% 30%; }
+.stack-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s ease-out; }
+.stack {
+  position: absolute; left: 50%; top: calc(var(--W) * 2.0);
+  width: var(--W); height: var(--W); margin: calc(var(--W) / -2) 0 0 calc(var(--W) / -2);
+  transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-42deg);
+  --gap: calc(var(--W) * .075); --th: calc(var(--W) * .055);
+}
+.is-exploded .stack { --gap: calc(var(--W) * .30); }
+.slab {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--i) * var(--gap)));
+  transition: transform .95s cubic-bezier(.2, .75, .2, 1) calc(var(--i) * 60ms);
+}
+.reduced .slab, .reduced .stack-tilt { transition: none !important; }
+.face { position: absolute; }
+.face.top { inset: 0; background: #F3F6FF; border: 1.5px solid var(--cobalt); }
+.face.front { left: 0; top: 100%; width: 100%; height: var(--th); transform-origin: top; transform: rotateX(-90deg); background: #CBD8FF; border: 1.5px solid var(--cobalt); border-top: 0; }
+.face.left { right: 100%; top: 0; width: var(--th); height: 100%; transform-origin: right; transform: rotateY(-90deg); background: #B3C6FA; border: 1.5px solid var(--cobalt); border-right: 0; }
+.slab .anchor { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; }
+.slab.hl .face.top { border-color: var(--orange); background: #FFF3EA; }
+.slab.hl .face.front, .slab.hl .face.left { border-color: var(--orange); }
+/* top-face patterns */
+.pat-platforms { display: grid; grid-template-rows: repeat(3, 1fr); gap: 9%; padding: 14%; }
+.pat-platforms i { border: 1.5px solid var(--cobalt); background: #fff; }
+.pat-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8%; padding: 16% 12%; align-items: stretch; }
+.pat-tools i { border: 1.5px solid var(--cobalt); background: #fff; }
+.pat-tools i.q { border-style: dashed; border-color: var(--dash); background: #FFF8E6; }
+.pat-agents { background-image: radial-gradient(var(--cobalt) 1.5px, transparent 1.9px); background-size: 14% 14%; background-position: 7% 7%; }
+.pat-skills { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 7%; padding: 13%; }
+.pat-skills i { border: 1.5px solid var(--cobalt); background: #fff; }
+.pat-plugins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10%; padding: 14%; }
+.pat-plugins i { background: var(--cobalt); opacity: .9; }
+.pat-claude { background: #fff; box-shadow: inset 0 0 0 calc(var(--W) * .07) #fff, inset 0 0 0 calc(var(--W) * .07 + 1.5px) var(--cobalt), inset 0 0 0 calc(var(--W) * .15) #fff, inset 0 0 0 calc(var(--W) * .15 + 1.5px) var(--cobalt-mid); }
+.stack-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stack-leaders path { fill: none; stroke: var(--ink-2); stroke-width: 1.1; }
+.stack-leaders circle { fill: var(--orange); stroke: #fff; stroke-width: 1.5; }
+.stack-balloons { position: absolute; inset: 0; pointer-events: none; }
+.balloon {
+  position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  background: #fff; border: 1.5px solid var(--ink); color: var(--ink);
+}
+.stack-list { list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
+.stack-list li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  padding: 6px 0; border-bottom: 1px dashed var(--line); transition: color .2s;
+}
+.stack-list .ln { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 600; }
+.stack-list b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.stack-list .ld { display: block; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.stack-list li.hl b { color: var(--orange-ink); }
+.labels-beside .stack-stage { grid-template-columns: minmax(0, 1fr) minmax(176px, 44%); column-gap: 22px; }
+.labels-beside .stack-list { margin: 0; }
+.labels-beside .stack-list li { position: absolute; left: 0; right: 0; border-bottom: 0; padding: 0; }
+.stack-fig figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 14px; color: var(--ink-2);
+}
+.fig-no { font-family: var(--mono); font-weight: 600; color: var(--ink); margin-right: 6px; }
+.mini-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+  font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+  background: #fff; color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; padding: 6px 10px; cursor: pointer;
+}
+.mini-btn .sw { width: 26px; height: 14px; border: 1px solid var(--ink); border-radius: 999px; position: relative; background: var(--cobalt-soft); }
+.mini-btn .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: left .2s; }
+.mini-btn[aria-pressed="true"] .sw { background: var(--cobalt-pale); }
+.mini-btn[aria-pressed="true"] .sw::after { left: 14px; background: var(--cobalt); }
+.no-3d .model, .no-3d .stack-leaders, .no-3d .stack-balloons, .no-3d #explodeBtn { display: none !important; }
+/* flat fallback: layered bars */
+.no-3d .stack-list { margin: 0; }
+.no-3d .stack-list li {
+  position: static !important; border: 1.5px solid var(--cobalt); background: #F3F6FF; padding: 10px 12px;
+  margin: 0 0 8px; grid-template-columns: 34px minmax(0, 1fr);
+}
+.no-3d .stack-list li:nth-child(1) { margin-left: 15%; margin-right: 15%; background: #fff; }
+.no-3d .stack-list li:nth-child(2) { margin-left: 12%; margin-right: 12%; }
+.no-3d .stack-list li:nth-child(3) { margin-left: 9%; margin-right: 9%; }
+.no-3d .stack-list li:nth-child(4) { margin-left: 6%; margin-right: 6%; }
+.no-3d .stack-list li:nth-child(5) { margin-left: 3%; margin-right: 3%; }
+.no-3d .stack-fig .flat-note { display: block; }
+.flat-note { display: none; font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+
+@media (min-width: 900px) {
+  .stack-fig { position: sticky; top: 24px; }
+}
+@media (max-width: 899.98px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .stack-fig { max-width: 620px; }
+}
+
+/* ---------- Reveal ---------- */
+.js:not(.reduced) .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.js:not(.reduced) .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Claude system ---------- */
+.sys-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px clamp(24px, 4vw, 56px); align-items: start; margin-bottom: 34px; }
+.dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); margin: 6px 0 22px; }
+.dims > div { padding: 14px 16px 12px; border-left: 1px solid var(--ink); position: relative; }
+.dims > div:first-child { border-left: 0; }
+.dims b { display: block; font-family: var(--mono); font-size: clamp(32px, 3.4vw, 44px); font-weight: 600; line-height: 1; color: var(--cobalt); letter-spacing: -0.03em; }
+.dims span { display: block; font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+.spec { margin: 0; border-top: 1px solid var(--ink); }
+.spec > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.spec dt { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); padding-top: 3px; }
+.spec dd { margin: 0; font-size: 15.5px; }
+.note-box { border-left: 3px solid var(--ink); padding: 4px 0 4px 14px; color: var(--ink-2); font-size: 15px; margin: 0; }
+
+.flow-wrap { container-type: inline-size; border: 1px solid var(--line); background: #fff; padding: clamp(14px, 2.4vw, 26px); }
+.flow-svg { display: none; width: 100%; height: auto; }
+.flow-v { display: block; }
+@container (min-width: 860px) {
+  .flow-svg { display: block; }
+  .flow-v { display: none; }
+}
+.flow-svg text { font-family: var(--sans); fill: var(--ink); font-size: 14px; }
+.flow-svg .hdr { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; fill: var(--muted); font-weight: 600; }
+.flow-svg .sm { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+.flow-svg .big { font-family: var(--mono); font-size: 30px; font-weight: 600; fill: var(--cobalt); letter-spacing: -0.03em; }
+.flow-svg .conf-t { font-family: var(--mono); font-size: 11.5px; fill: var(--dash); font-weight: 600; }
+.flow-svg .n { fill: #fff; stroke: var(--ink); stroke-width: 1.3; }
+.flow-svg .n.q { stroke: var(--dash); stroke-dasharray: 6 4; fill: #FFFBF0; }
+.flow-svg .n.light { fill: var(--paper); stroke: var(--line); }
+.flow-svg .n.core { fill: var(--cobalt-pale); stroke: var(--cobalt); stroke-width: 1.6; }
+.flow-svg .frame { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.flow-svg .e { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.flow-svg .e.q { stroke: var(--dash); stroke-dasharray: 7 5; stroke-width: 1.6; }
+.flow-svg .qb { fill: var(--confirm-bg); stroke: var(--confirm-line); stroke-width: 1; }
+.flow-svg .qb-t { font-family: var(--mono); font-size: 11px; font-weight: 600; fill: var(--confirm-ink); }
+.flow-svg .dia { fill: var(--confirm-bg); stroke: var(--dash); stroke-width: 1.2; }
+.js:not(.reduced) .flow-svg .e.draw { transition: stroke-dashoffset 1.1s ease; }
+.js:not(.reduced) .flow-svg .e.q { opacity: 0; transition: opacity .6s ease .9s; }
+.js:not(.reduced) .flow-svg.drawn .e.q { opacity: 1; }
+.hide-confirm .flow-svg .conf-only { display: none; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg { flex: none; }
+
+/* vertical flow (narrow) */
+.fv-group { border: 1px solid var(--ink); background: #fff; padding: 12px; }
+.fv-group + .fv-link { margin-top: 0; }
+.fv-title { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.fv-nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fv-node { border: 1.3px solid var(--ink); padding: 8px 10px; font-size: 14.5px; line-height: 1.35; background: #fff; }
+.fv-node.q { border-style: dashed; border-color: var(--dash); background: #FFFBF0; }
+.fv-node.core { border-color: var(--cobalt); background: var(--cobalt-pale); font-weight: 600; }
+.fv-node.light { border-color: var(--line); background: var(--paper); }
+.fv-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fv-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; gap: 4px; }
+.fv-pairs .to { text-align: center; color: var(--ink-2); font-family: var(--mono); }
+.fv-link { display: flex; align-items: center; gap: 10px; padding: 4px 0 4px 22px; position: relative; min-height: 38px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.fv-link::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; border-left: 1.6px solid var(--ink-2); }
+.fv-link::after { content: ""; position: absolute; left: 10px; bottom: 0; border: 4.5px solid transparent; border-top: 7px solid var(--ink-2); border-bottom: 0; }
+.fv-link.q::before { border-left: 1.6px dashed var(--dash); }
+.fv-link.q::after { border-top-color: var(--dash); }
+.fv-link span { padding-left: 8px; }
+.fv-loop { margin-top: 14px; border: 1.6px dashed var(--dash); background: #FFFBF0; padding: 12px; }
+.fv-loop ol { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 4px; font-size: 14px; }
+.fv-loop li::after { content: "→"; color: var(--dash); margin-left: 6px; }
+.fv-loop li:last-child::after { content: ""; }
+
+details.as-table { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+details.as-table summary { cursor: pointer; font-family: var(--mono); font-size: 13.5px; font-weight: 500; color: var(--cobalt-ink); min-height: 32px; display: flex; align-items: center; }
+.tbl-wrap { overflow-x: auto; margin-top: 10px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.data th, table.data td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+table.data th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+table.data td.status { white-space: normal; }
+.st-fact { font-family: var(--mono); font-size: 12px; color: var(--cobalt-ink); font-weight: 600; }
+
+/* ---------- Project spec sheets ---------- */
+.proj-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px 22px; align-items: start; margin-bottom: 30px; }
+.proj-icon { width: 64px; height: 64px; border: 1px solid var(--line); background: #fff; padding: 6px; border-radius: 14px; }
+.proj-head h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 0 0 6px; }
+.one-liner { font-size: clamp(17px, 1.5vw, 19px); color: var(--ink-2); margin: 0 0 10px; max-width: 58ch; }
+.stackline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0; }
+.proj-links { display: flex; flex-direction: column; gap: 8px; align-items: stretch; width: 232px; }
+.proj-links .note { font-size: 13px; color: var(--muted); margin: 2px 0 0; line-height: 1.45; }
+.proj-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px clamp(24px, 3.5vw, 52px); align-items: start; }
+.spec-block { margin-bottom: 22px; }
+.spec-block p { margin: 0; }
+.spec-block ol.approach { list-style: none; margin: 0; padding: 0; counter-reset: ap; }
+.spec-block ol.approach li { counter-increment: ap; position: relative; padding: 0 0 12px 40px; margin-bottom: 12px; border-bottom: 1px dashed var(--line); font-size: 16px; }
+.spec-block ol.approach li:last-child { border-bottom: 0; margin-bottom: 0; }
+.spec-block ol.approach li::before { content: counter(ap, decimal-leading-zero); position: absolute; left: 0; top: 1px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--cobalt-ink); border: 1px solid var(--cobalt-mid); padding: 0 4px; line-height: 1.6; }
+.spec-block ol.approach li b { font-weight: 600; }
+.enabled { border: 1.5px solid var(--cobalt); background: var(--cobalt-soft); padding: 14px 16px; }
+.enabled p:not(.label) { font-size: 16.5px; }
+.figs { display: grid; gap: 22px; }
+.figs .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.shot { margin: 0; }
+.shot-frame { border: 1.5px solid var(--ink); background: #fff; }
+.shot-bar { display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--ink); background: var(--paper); font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.shot-bar .dots { display: inline-flex; gap: 5px; flex: none; }
+.shot-bar .dots i { width: 7px; height: 7px; border: 1px solid var(--ink-2); border-radius: 50%; }
+.shot-bar span.t { overflow: hidden; text-overflow: ellipsis; }
+.shot-img { position: relative; }
+.shot-img img { width: 100%; height: auto; }
+.shot.tall .shot-img { max-width: 300px; margin: 0 auto; }
+.shot figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; line-height: 1.5; }
+.shot figcaption .src { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 4px; }
+ol.notes { list-style: none; counter-reset: nt; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+ol.notes li { counter-increment: nt; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: baseline; }
+ol.notes li::before { content: counter(nt); width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--orange); color: var(--orange-ink); font-family: var(--mono); font-size: 11px; font-weight: 600; display: grid; place-items: center; background: #fff; }
+.callout { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; }
+.callout::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px #fff; }
+.callout svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.callout svg line { stroke: var(--orange); stroke-width: 1.6; }
+.callout b { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #fff; border: 1.6px solid var(--orange); color: var(--orange-ink); font-family: var(--mono); font-size: 11.5px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(16, 33, 63, .18); }
+.pending { display: grid; place-items: center; gap: 10px; aspect-ratio: 16 / 10; background: repeating-linear-gradient(135deg, #fff 0 10px, var(--cobalt-soft) 10px 11px); text-align: center; padding: 20px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.pending img { width: 56px; height: 56px; }
+
+.rev { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 26px clamp(24px, 3.5vw, 52px); align-items: start; }
+table.rev-table { width: 100%; border-collapse: collapse; font-size: 15px; border: 1.5px solid var(--ink); background: #fff; }
+table.rev-table caption { text-align: left; font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); padding: 0 0 8px; }
+table.rev-table th, table.rev-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.rev-table thead th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); font-weight: 600; background: var(--paper); }
+table.rev-table td.r, table.rev-table td.d { font-family: var(--mono); font-size: 13px; white-space: nowrap; color: var(--ink); }
+table.rev-table tr:last-child td { border-bottom: 0; }
+.handover { border: 1px solid var(--line); background: #fff; padding: 16px; }
+.handover ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--mono); font-size: 13.5px; }
+.handover li::before { content: "▸ "; color: var(--cobalt); }
+.handover p { font-size: 14.5px; color: var(--ink-2); margin: 10px 0 0; }
+.v3 { margin-top: 22px; border: 1.5px dashed var(--cobalt); background: #fff; padding: 16px 18px; }
+.v3 .stamp { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); border: 1.5px solid var(--cobalt); padding: 2px 8px; margin-bottom: 8px; transform: rotate(-1.5deg); }
+.v3 p { font-size: 15.5px; margin: 0; }
+.featlist { margin: 0; border-top: 1px solid var(--ink); }
+.featlist > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.featlist dt { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt-ink); padding-top: 2px; }
+.featlist dd { margin: 0; }
+
+@media (max-width: 979.98px) {
+  .proj-body, .rev, .sys-intro { grid-template-columns: minmax(0, 1fr); }
+  .proj-head { grid-template-columns: 56px minmax(0, 1fr); }
+  .proj-icon { width: 56px; height: 56px; }
+  .proj-links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; width: auto; }
+  .proj-links .note { max-width: none; flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .figs .row2 { grid-template-columns: minmax(0, 1fr); }
+  .featlist > div, .spec > div, .proof > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .dims b { font-size: 30px; }
+  .dims > div { padding: 12px 10px 10px; }
+  .dims span { font-size: 13.5px; }
+  table.rev-table td.d { white-space: normal; }
+}
+
+/* ---------- How I work ---------- */
+.process { position: relative; margin: 8px 0 34px; }
+.stations { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 18px; position: relative; }
+.stations::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; border-top: 1.5px solid var(--ink); }
+.stations::after { content: ""; position: absolute; right: -2px; top: 14px; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+.station { position: relative; padding-top: 54px; }
+.station .dot { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--cobalt-ink); }
+.station.next .dot { border-style: dashed; border-color: var(--cobalt); background: var(--cobalt-pale); }
+.station h3 { font-size: 20px; margin-bottom: 10px; }
+.station ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.station li { font-size: 15px; line-height: 1.5; padding-left: 12px; border-left: 2px solid var(--cobalt-mid); }
+.station .src { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.process-intro { font-size: clamp(18px, 1.6vw, 20px); max-width: 62ch; color: var(--ink-2); margin-bottom: 30px; }
+.notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rnote { margin: 0; border: 1px solid var(--line); background: #fff; padding: 18px 18px 16px; position: relative; }
+.rnote .rn-k { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rnote blockquote { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.rnote figcaption { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+.rnote figcaption b { color: var(--ink); font-weight: 600; }
+@media (max-width: 979.98px) {
+  .stations { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .stations::before { left: 19px; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1.5px solid var(--ink); }
+  .stations::after { display: none; }
+  .station { padding: 0 0 0 58px; min-height: 40px; }
+  .notes-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Career ---------- */
+.axis { position: relative; margin: 10px 0 0; padding: 0 0 4px; }
+.axis-track { position: relative; height: 70px; }
+.axis-line { position: absolute; left: 0; right: 0; top: 40px; border-top: 1.5px solid var(--ink); }
+.tick { position: absolute; top: 34px; width: 1px; height: 12px; background: var(--ink); }
+.tick span { position: absolute; top: 15px; left: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.seg { position: absolute; top: 14px; height: 18px; background: var(--cobalt-pale); border: 1.5px solid var(--cobalt); display: flex; align-items: center; justify-content: center; }
+.seg b { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--cobalt-ink); background: #fff; border: 1px solid var(--cobalt); border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; }
+.seg.now { border-right-style: dashed; }
+.roles { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.role { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.role .rk { display: flex; gap: 10px; align-items: baseline; font-family: var(--mono); font-size: 12.5px; color: var(--cobalt-ink); font-weight: 600; margin: 0 0 6px; }
+.role .rk i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--cobalt); display: inline-grid; place-items: center; font-size: 11px; }
+.role h3 { font-size: 18px; margin: 0 0 2px; }
+.role .co { font-size: 14.5px; color: var(--ink-2); margin: 0 0 8px; }
+.role p.d { font-size: 15px; margin: 0; }
+.career-notes { margin: 22px 0 0; font-size: 14px; color: var(--ink-2); display: grid; gap: 6px; }
+@media (max-width: 979.98px) {
+  .axis { display: none; }
+  .roles { grid-template-columns: minmax(0, 1fr); margin-top: 0; gap: 0; border-left: 1.5px solid var(--ink); margin-left: 8px; }
+  .role { border-top: 0; padding: 0 0 22px 22px; position: relative; }
+  .role::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 1.5px solid var(--cobalt); }
+}
+.bom-head { margin: 46px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.bom-head h3 { font-size: clamp(22px, 2.3vw, 28px); }
+.bom-head p { margin: 0; font-size: 14.5px; color: var(--muted); }
+table.bom { width: 100%; border-collapse: collapse; border: 1.5px solid var(--ink); background: #fff; font-size: 15px; }
+table.bom th, table.bom td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.bom thead th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); background: var(--paper); font-weight: 600; }
+table.bom tbody th { font-weight: 600; width: 22%; }
+table.bom td.w { color: var(--ink-2); width: 34%; }
+table.bom td.item { font-family: var(--mono); font-size: 12.5px; color: var(--muted); width: 56px; }
+@media (max-width: 700px) {
+  table.bom thead { display: none; }
+  table.bom, table.bom tbody, table.bom tr, table.bom th, table.bom td { display: block; width: auto !important; }
+  table.bom tr { border-bottom: 1px solid var(--line); padding: 12px 14px; }
+  table.bom th, table.bom td { border: 0; padding: 2px 0; }
+  table.bom td.item { display: none; }
+  table.bom td.w::before { content: "Where it shows: "; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+}
+
+/* ---------- Contact ---------- */
+.contact-card { border: 1.5px solid var(--ink); background: #fff; }
+.contact-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 40px; padding: clamp(20px, 3vw, 36px); }
+.contact-main h3 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 14px; line-height: 1.12; }
+.contact-main p { color: var(--ink-2); }
+.contact-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.contact-links li { border-bottom: 1px solid var(--line); }
+.contact-links a { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 13px 4px; text-decoration: none; color: var(--ink); }
+.contact-links a:hover { background: var(--cobalt-soft); }
+.contact-links .k { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt-ink); }
+.contact-links .v { font-size: 16px; overflow-wrap: anywhere; }
+.contact-links .a { color: var(--orange-ink); }
+.tb-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); font-family: var(--mono); font-size: 12.5px; margin: 0; }
+.tb-strip > div { padding: 10px 14px; border-left: 1px solid var(--ink); }
+.tb-strip > div:first-child { border-left: 0; }
+.tb-strip dt { font-size: 10.5px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.tb-strip dd { margin: 2px 0 0; }
+@media (max-width: 760px) {
+  .contact-main { grid-template-columns: minmax(0, 1fr); }
+  .tb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-strip > div:nth-child(3) { border-left: 0; }
+  .tb-strip > div:nth-child(n+3) { border-top: 1px solid var(--ink); }
+  .contact-links a { grid-template-columns: 80px minmax(0, 1fr) auto; }
+}
+
+.site-foot { padding: 6px clamp(12px, 3vw, 40px) 80px; }
+.site-foot .in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 36px; }
+  .who img { width: 56px; height: 56px; }
+  .title-block { font-size: 11px; }
+  .title-block > div { padding: 5px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Review controls stay out of the first screen so they never cover the hero */
+.confirm-toggle { transition: opacity .25s ease, visibility .25s ease, transform .25s ease; }
+.confirm-toggle.review-hidden { opacity: 0; visibility: hidden; transform: translateY(8px); }
+@media (prefers-reduced-motion: reduce) { .confirm-toggle { transition: none; } }
+
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#overview"><b>Nataraaj Shanmugam</b><span>Concept A</span></a>
+  <button class="index-btn" type="button" id="indexBtn" aria-expanded="false" aria-controls="drawingIndex"><span class="bars" aria-hidden="true"></span>Index</button>
+</header>
+
+<nav class="rail" id="drawingIndex" aria-label="Drawing index">
+  <a class="rail-brand" href="#overview">
+    <img src="assets/icons/ns-logo.png" width="612" height="408" alt="">
+    <span><b>Nataraaj Shanmugam</b><span>Lead SDET</span></span>
+  </a>
+  <div>
+    <p class="rail-label">Drawing index</p>
+    <ol>
+      <li><a href="#overview"><span class="n">01</span>Overview</a></li>
+      <li><a href="#claude-system"><span class="n">02</span>Claude system</a></li>
+      <li><a href="#testsnapper"><span class="n">03</span>TestSnapper</a></li>
+      <li><a href="#curlcraft"><span class="n">04</span>cURLCraft Assured</a></li>
+      <li><a href="#splicetap"><span class="n">05</span>SpliceTap</a></li>
+      <li><a href="#how-i-work"><span class="n">06</span>How I work</a></li>
+      <li><a href="#career"><span class="n">07</span>Career</a></li>
+      <li><a href="#contact"><span class="n">08</span>Contact</a></li>
+    </ol>
+  </div>
+  <div class="rail-foot">
+    Concept A of 3 · <a href="index.html">← all concepts</a><br>
+    Facts and sources: <a href="CONTENT.md">CONTENT.md</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ===================== 01 OVERVIEW ===================== -->
+  <section class="sheet hero" id="overview" aria-labelledby="hero-title">
+    <div class="sheet-head">
+      <p class="sheet-no" aria-hidden="true">01</p>
+      <div>
+        <p class="kicker">Sheet 01 · Overview</p>
+        <p class="visually-hidden">Portfolio of Nataraaj Shanmugam</p>
+      </div>
+      <dl class="title-block">
+        <div><dt>Sheet</dt><dd>01 / 08</dd></div>
+        <div><dt>Rev</dt><dd>1 Dec 2026</dd></div>
+        <div><dt>Source</dt><dd>SITE · USER</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="who">
+          <img src="assets/profile.jpg" width="720" height="1080" alt="Portrait of Nataraaj Shanmugam" decoding="async">
+          <div>
+            <p class="name">Nataraaj Shanmugam</p>
+            <p class="tagline">Lead SDET · <strong>Open to AI SDET Architect roles</strong></p>
+          </div>
+        </div>
+
+        <h1 id="hero-title">I build <span class="u"><span class="nw">AI-enabled</span> test engineering systems.</span></h1>
+        <p class="lede">Lead SDET with 11+ years in test automation. I work hands-on with Claude (plugins, skills, agents and MCP), and I build testing tools you can install and try today.</p>
+
+        <dl class="proof">
+          <div>
+            <dt>System</dt>
+            <dd>4 Claude plugins · 12+ skills · 30+ agents for test engineering.
+              <span class="sub">Test case generation, automation, healing and PR review across web, mobile and API. <a href="#claude-system">See the system →</a></span></dd>
+          </div>
+          <div>
+            <dt>Claude</dt>
+            <dd>Hands-on with plugins, skills, agents and MCP.
+              <span class="sub">Agents use Appium MCP for mobile and agent-browser for web.</span></dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Three testing tools you can try now:
+              <span class="try-links">
+                <a href="https://chromewebstore.google.com/detail/testsnapper/bmfadpkojaocmadfomifleaghfnipala" target="_blank" rel="noopener">TestSnapper · Add to Chrome</a>
+                <a href="https://curlcraftassured.vercel.app" target="_blank" rel="noopener">cURLCraft Assured · Open the app</a>
+                <a href="https://chromewebstore.google.com/detail/splicetap/fmchagcoihkdmocbfjfijlenagahogdg" target="_blank" rel="noopener">SpliceTap · Add to Chrome</a>
+              </span></dd>
+          </div>
+          <div>
+            <dt>Method</dt>
+            <dd><span class="method-line">Start <span class="arrow">→</span> Shape <span class="arrow">→</span> Stabilize <span class="arrow">→</span> Hand over</span>
+              <span class="sub">Evidence for each stage: <a href="#how-i-work">How I work →</a></span></dd>
+          </div>
+        </dl>
+
+        <div class="btn-row">
+          <a class="btn primary" href="#testsnapper">See the tools <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn" href="mailto:nataraajshanmugam08@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/nataraajshanmugam-sdet" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Nataraaj-Shanmugam" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="stack-fig" id="stackFig" aria-labelledby="fig1-cap">
+        <p class="flat-note">Flat view of the layer drawing (3D is off).</p>
+        <div class="stack-stage">
+          <div class="model" aria-hidden="true">
+            <div class="stack-tilt">
+              <div class="stack">
+                <div class="slab" style="--i:0" data-layer="1"><div class="face top pat-platforms"><i></i><i></i><i></i></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+                <div class="slab" style="--i:1" data-layer="2"><div class="face top pat-tools"><i></i><i></i><i class="q"></i></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+                <div class="slab" style="--i:2" data-layer="3"><div class="face top pat-agents"></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+                <div class="slab" style="--i:3" data-layer="4"><div class="face top pat-skills"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+                <div class="slab" style="--i:4" data-layer="5"><div class="face top pat-plugins"><i></i><i></i><i></i><i></i></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+                <div class="slab" style="--i:5" data-layer="6"><div class="face top pat-claude"></div><div class="face front"></div><div class="face left"></div><span class="anchor"></span></div>
+              </div>
+            </div>
+          </div>
+          <ol class="stack-list" id="stackList" aria-label="Layers of the Claude system, top to bottom">
+            <li data-layer="6"><span class="ln">06</span><span><b>Claude ecosystem</b><span class="ld">Everything is built within it.</span></span></li>
+            <li data-layer="5"><span class="ln">05</span><span><b>4 Claude plugins</b></span></li>
+            <li data-layer="4"><span class="ln">04</span><span><b>12+ skills</b></span></li>
+            <li data-layer="3"><span class="ln">03</span><span><b>30+ agents</b><span class="ld">Generate test cases, develop automation, heal tests, review PRs.</span></span></li>
+            <li data-layer="2"><span class="ln">02</span><span><b>Tools</b><span class="ld">agent-browser · Appium MCP · API tools <mark class="confirm">[CONFIRM: API tooling?]</mark></span></span></li>
+            <li data-layer="1"><span class="ln">01</span><span><b>Platforms</b><span class="ld">Web · Mobile · API</span></span></li>
+          </ol>
+          <svg class="stack-leaders" aria-hidden="true" focusable="false"></svg>
+          <div class="stack-balloons" aria-hidden="true"></div>
+        </div>
+        <figcaption id="fig1-cap">
+          <span><span class="fig-no">Fig. 1</span>The Claude system I work on, drawn by layer. Professional work, described at a general level.</span>
+          <button class="mini-btn" type="button" id="explodeBtn" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Exploded view</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 02 CLAUDE SYSTEM ===================== -->
+  <section class="sheet" id="claude-system" aria-labelledby="sys-title">
+    <div class="sheet-head">
+      <p class="sheet-no" aria-hidden="true">02</p>
+      <div>
+        <p class="kicker">Sheet 02 · Professional work</p>
+        <h2 id="sys-title">A Claude system for test engineering</h2>
+      </div>
+      <dl class="title-block">
+        <div><dt>Sheet</dt><dd>02 / 08</dd></div>
+        <div><dt>Drawing</dt><dd>System flow</dd></div>
+        <div><dt>Source</dt><dd>USER brief</dd></div>
+      </dl>
+    </div>
+
+    <div class="sys-intro reveal">
+      <div>
+        <p class="lede">Four Claude plugins, 12+ skills and 30+ agents that generate test cases, develop test automation, heal broken tests and review pull requests against a custom framework, across web, mobile and API. Built entirely within the Claude ecosystem.</p>
+        <p class="note-box">Used in my day-to-day professional work; described here at a general level for confidentiality. No internal code, prompts or data, and no employer, client or system names.</p>
+      </div>
+      <div>
+        <div class="dims" role="list" aria-label="System size">
+          <div role="listitem"><b>4</b><span>Claude plugins</span></div>
+          <div role="listitem"><b>12+</b><span>skills</span></div>
+          <div role="listitem"><b>30+</b><span>agents</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>Jobs</dt><dd>Test case generation · Test automation development · Test healing · PR review at custom-framework level · and more</dd></div>
+          <div><dt>Platforms</dt><dd>Web · Mobile · API</dd></div>
+          <div><dt>Tools</dt><dd>agent-browser for web <mark class="confirm">[CONFIRM: used as a CLI or through MCP?]</mark> · Appium MCP for mobile · API testing tools <mark class="confirm">[CONFIRM: what do the agents use for API tests?]</mark></dd></div>
+          <div><dt>My role</dt><dd><mark class="confirm">[CONFIRM: your exact role, for example "designed the system and built N of the 4 plugins"]</mark></dd></div>
+          <div><dt>Results</dt><dd><mark class="confirm">[CONFIRM: measurable results]</mark></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <figure class="flow-fig reveal" aria-labelledby="fig2-cap" style="margin:0">
+      <div class="flow-wrap">
+        <svg class="flow-svg" id="flowSvg" viewBox="0 0 1040 644" role="img" aria-labelledby="fig2-title" aria-describedby="fig2-cap">
+          <title id="fig2-title">Flow drawing of the Claude system: inputs, Claude ecosystem, agent jobs, outputs, tools and the healing loop. Full text version in the table below.</title>
+          <defs>
+            <marker id="mk-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#33435F"/></marker>
+            <marker id="mk-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A8661A"/></marker>
+          </defs>
+          <!-- column headers -->
+          <text class="hdr" x="20" y="16">INPUTS</text>
+          <text class="hdr" x="262" y="16">CLAUDE SYSTEM</text>
+          <text class="hdr" x="448" y="16">AGENT JOBS</text>
+          <text class="hdr" x="782" y="16">OUTPUTS</text>
+
+          <!-- frames -->
+          <rect class="frame" x="448" y="26" width="244" height="426" rx="2"/>
+          <rect class="frame" x="448" y="478" width="568" height="116" rx="2"/>
+          <text class="hdr" x="464" y="499">TOOLS · PLATFORMS: WEB · MOBILE · API</text>
+
+          <!-- inputs -->
+          <rect class="n q" x="20" y="40" width="170" height="60" rx="2"/>
+          <text x="34" y="65">Requirements and</text><text x="34" y="84">test scenarios</text>
+          <rect class="n q" x="20" y="208" width="170" height="60" rx="2"/>
+          <text x="34" y="233">Failing or broken</text><text x="34" y="252">test runs</text>
+          <rect class="n" x="20" y="292" width="170" height="60" rx="2"/>
+          <text x="34" y="327">Pull requests</text>
+          <g class="conf-only"><circle class="qb" cx="190" cy="40" r="9"/><text class="qb-t" x="186.5" y="44">?</text>
+          <circle class="qb" cx="190" cy="208" r="9"/><text class="qb-t" x="186.5" y="212">?</text></g>
+
+          <!-- core -->
+          <rect class="n core" x="262" y="40" width="156" height="396" rx="2"/>
+          <text x="280" y="70" style="font-weight:600">Claude ecosystem</text>
+          <text class="sm" x="280" y="90">all built within it</text>
+          <text class="big" x="280" y="168">4</text><text x="280" y="192">plugins</text>
+          <text class="big" x="280" y="262">12+</text><text x="280" y="286">skills</text>
+          <text class="big" x="280" y="356">30+</text><text x="280" y="380">agents</text>
+
+          <!-- jobs -->
+          <rect class="n" x="466" y="40" width="208" height="60" rx="2"/><text x="480" y="75">Test case generation</text>
+          <rect class="n" x="466" y="124" width="208" height="60" rx="2"/><text x="480" y="149">Test automation</text><text x="480" y="168">development</text>
+          <rect class="n" x="466" y="208" width="208" height="60" rx="2"/><text x="480" y="243">Test healing</text>
+          <rect class="n" x="466" y="292" width="208" height="60" rx="2"/><text x="480" y="317">PR review at</text><text x="480" y="336">custom-framework level</text>
+          <rect class="n light" x="466" y="376" width="208" height="60" rx="2"/><text x="480" y="411" style="fill:#33435F">and more</text>
+
+          <!-- outputs -->
+          <rect class="n" x="782" y="40" width="234" height="60" rx="2"/><text x="796" y="75">Test cases</text>
+          <rect class="n" x="782" y="124" width="234" height="60" rx="2"/><text x="796" y="149">Automated tests for</text><text x="796" y="168">web, mobile and API</text>
+          <rect class="n" x="782" y="208" width="234" height="60" rx="2"/><text x="796" y="243">Healed tests</text>
+          <rect class="n" x="782" y="292" width="234" height="60" rx="2"/><text x="796" y="317">Review comments on</text><text x="796" y="336">pull requests</text>
+          <rect class="n q" x="782" y="376" width="234" height="60" rx="2"/><text x="796" y="401">Merged into the</text><text x="796" y="420">framework</text>
+          <g class="conf-only"><circle class="qb" cx="1016" cy="376" r="9"/><text class="qb-t" x="1012.5" y="380">?</text></g>
+
+          <!-- tools -->
+          <rect class="n" x="464" y="510" width="170" height="64" rx="2"/><text x="478" y="537">agent-browser</text><text class="sm" x="478" y="558">web</text>
+          <rect class="n" x="650" y="510" width="170" height="64" rx="2"/><text x="664" y="537">Appium MCP</text><text class="sm" x="664" y="558">mobile</text>
+          <rect class="n q" x="836" y="510" width="164" height="64" rx="2"/><text x="850" y="537">API testing tools</text><text class="sm" x="850" y="558">api</text>
+          <g class="conf-only"><circle class="qb" cx="1000" cy="510" r="9"/><text class="qb-t" x="996.5" y="514">?</text></g>
+
+          <!-- edges: facts (solid) -->
+          <path class="e draw" d="M190 322H256" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M418 70H460" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M418 154H460" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M418 238H460" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M418 322H460" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M418 406H460" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M674 70H776" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M674 164H776" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M674 238H776" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M674 322H776" marker-end="url(#mk-f)"/>
+          <path class="e draw" d="M570 452V472" marker-end="url(#mk-f)"/>
+          <text class="sm" x="582" y="469">uses</text>
+          <text class="conf-t conf-only" x="618" y="469">which job uses which tool: CONFIRM</text>
+
+          <!-- edges: to confirm (dashed) -->
+          <path class="e q" d="M190 70H256" marker-end="url(#mk-q)"/>
+          <path class="e q" d="M190 238H256" marker-end="url(#mk-q)"/>
+          <path class="e q" d="M782 90C744 90 720 140 680 140" marker-end="url(#mk-q)"/>
+          <path class="e q" d="M782 258C744 258 720 304 680 304" marker-end="url(#mk-q)"/>
+          <path class="e q" d="M674 340H712V392Q712 406 726 406H776" marker-end="url(#mk-q)"/>
+          <g class="conf-only"><rect class="dia" x="704" y="360" width="16" height="16" transform="rotate(45 712 368)"/><text class="qb-t" x="708.5" y="372">?</text></g>
+          <path class="e q" d="M1016 154H1030V618H8V238H14" marker-end="url(#mk-q)"/>
+          <text class="conf-t" x="24" y="611">HEALING LOOP · automated tests run → failures → healing<tspan class="conf-only"> · CONFIRM</tspan></text>
+        </svg>
+
+        <!-- narrow screens: the same drawing, reflowed vertically -->
+        <div class="flow-v" aria-hidden="true">
+          <div class="fv-group">
+            <p class="fv-title">Inputs</p>
+            <ul class="fv-nodes">
+              <li class="fv-node q">Requirements and test scenarios <mark class="confirm">[CONFIRM]</mark></li>
+              <li class="fv-node q">Failing or broken test runs <mark class="confirm">[CONFIRM]</mark></li>
+              <li class="fv-node">Pull requests</li>
+            </ul>
+          </div>
+          <div class="fv-link q"><span>feed the system (2 of 3 links to confirm)</span></div>
+          <div class="fv-group">
+            <p class="fv-title">Claude system</p>
+            <div class="fv-node core">Claude ecosystem · 4 plugins · 12+ skills · 30+ agents</div>
+          </div>
+          <div class="fv-link"><span>runs</span></div>
+          <div class="fv-group">
+            <p class="fv-title">Agent jobs → outputs</p>
+            <ul class="fv-pairs">
+              <li><span class="fv-node">Test case generation</span><span class="to">→</span><span class="fv-node">Test cases</span></li>
+              <li><span class="fv-node">Test automation development</span><span class="to">→</span><span class="fv-node">Automated tests for web, mobile and API</span></li>
+              <li><span class="fv-node">Test healing</span><span class="to">→</span><span class="fv-node">Healed tests</span></li>
+              <li><span class="fv-node">PR review at custom-framework level</span><span class="to">→</span><span class="fv-node">Review comments on pull requests</span></li>
+              <li><span class="fv-node light">and more</span><span></span><span></span></li>
+            </ul>
+          </div>
+          <div class="fv-link"><span>uses</span></div>
+          <div class="fv-group">
+            <p class="fv-title">Tools · platforms: web · mobile · API</p>
+            <ul class="fv-nodes">
+              <li class="fv-node">agent-browser · web</li>
+              <li class="fv-node">Appium MCP · mobile</li>
+              <li class="fv-node q">API testing tools <mark class="confirm">[CONFIRM]</mark></li>
+            </ul>
+          </div>
+          <div class="fv-loop">
+            <p class="fv-title" style="color:#7A4A10">Review and healing loop <mark class="confirm">[CONFIRM]</mark></p>
+            <ol>
+              <li>Automated tests</li><li>Test run</li><li>Failure</li><li>Test healing</li><li>Healed tests</li><li>PR review</li><li>Person approves?</li><li>Merged into the framework</li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="legend" aria-label="Legend">
+          <li><svg width="40" height="10" aria-hidden="true"><path d="M2 5H36" stroke="#33435F" stroke-width="1.6"/><path d="M31 1.5L38 5L31 8.5z" fill="#33435F"/></svg>Fact, from the brief</li>
+          <li><svg width="40" height="10" aria-hidden="true"><path d="M2 5H36" stroke="#A8661A" stroke-width="1.6" stroke-dasharray="7 5"/><path d="M31 1.5L38 5L31 8.5z" fill="#A8661A"/></svg>Connection to confirm</li>
+          <li><svg width="28" height="18" aria-hidden="true"><rect x="1" y="1" width="26" height="16" fill="#FFFBF0" stroke="#A8661A" stroke-dasharray="5 3"/></svg>Node to confirm</li>
+          <li><svg width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="10" height="10" transform="rotate(45 9 9)" fill="#FFE9A8" stroke="#A8661A"/></svg>Where a person approves?</li>
+        </ul>
+      </div>
+      <figcaption id="fig2-cap" style="margin-top:12px;font-size:14px;color:var(--ink-2)"><span class="fig-no">Fig. 2</span>How the parts connect. Solid lines come from the facts I gave; dashed lines are drawn only to be confirmed.</figcaption>
+<p class="confirm-only" style="margin:10px 0 0;font-size:14px;line-height:1.9;color:var(--ink-2)">Open questions in this drawing: <mark class="confirm">[CONFIRM: what feeds test case generation?]</mark> <mark class="confirm">[CONFIRM: what triggers healing: CI failures, a manual run, both?]</mark> <mark class="confirm">[CONFIRM: do generated test cases flow straight into automation?]</mark> <mark class="confirm">[CONFIRM: do healed tests go through PR review?]</mark> <mark class="confirm">[CONFIRM: where does a person approve?]</mark></p>
+
+      <details class="as-table">
+        <summary>Read the drawing as a table (every node and connection)</summary>
+        <div class="tbl-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Connections in the Claude system drawing and whether each is a fact or to be confirmed</caption>
+            <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Requirements and test scenarios</td><td>Test case generation</td><td class="status"><mark class="confirm">[CONFIRM: what feeds test case generation?]</mark></td></tr>
+              <tr><td>Failing or broken test runs</td><td>Test healing</td><td class="status"><mark class="confirm">[CONFIRM: what triggers healing: CI failures, a manual run, both?]</mark></td></tr>
+              <tr><td>Pull requests</td><td>PR review</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>Claude ecosystem: 4 plugins, 12+ skills, 30+ agents</td><td>Each agent job</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>Agent jobs</td><td>agent-browser (web), Appium MCP (mobile)</td><td class="status"><span class="st-fact">Fact</span> that the system uses them. <mark class="confirm">[CONFIRM: which job uses which tool?]</mark></td></tr>
+              <tr><td>Agent jobs</td><td>API testing tools</td><td class="status"><mark class="confirm">[CONFIRM: what do the agents use for API tests?]</mark></td></tr>
+              <tr><td>Test case generation</td><td>Test cases</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>Test automation development</td><td>Automated tests for web, mobile and API</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>Test healing</td><td>Healed tests</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>PR review at custom-framework level</td><td>Review comments on pull requests</td><td class="status"><span class="st-fact">Fact</span></td></tr>
+              <tr><td>Test cases</td><td>Test automation development</td><td class="status"><mark class="confirm">[CONFIRM: do generated cases feed automation directly?]</mark></td></tr>
+              <tr><td>Automated tests → test run → failure</td><td>Test healing (the healing loop)</td><td class="status"><mark class="confirm">[CONFIRM]</mark></td></tr>
+              <tr><td>Healed tests</td><td>PR review</td><td class="status"><mark class="confirm">[CONFIRM]</mark></td></tr>
+              <tr><td>PR review</td><td>Merged into the framework</td><td class="status"><mark class="confirm">[CONFIRM]</mark></td></tr>
+              <tr><td>A person approves</td><td>Before merge</td><td class="status"><mark class="confirm">[CONFIRM: where do people approve?]</mark></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <div class="projects">
+
+    <!-- PROJECT BLOCK: copy this article to add a project -->
+    <article class="sheet project" id="testsnapper" aria-labelledby="ts-title">
+      <div class="sheet-head">
+        <p class="sheet-no" aria-hidden="true">03</p>
+        <div>
+          <p class="kicker">Sheet 03 · Project spec · Chrome extension</p>
+          <h2 class="visually-hidden">Project: TestSnapper</h2>
+        </div>
+        <dl class="title-block">
+          <div><dt>Sheet</dt><dd>03 / 08</dd></div>
+          <div><dt>Status</dt><dd>Live · Chrome Web Store</dd></div>
+          <div><dt>Source</dt><dd>TS README · CHANGELOG · GIT</dd></div>
+        </dl>
+      </div>
+
+      <header class="proj-head">
+        <img class="proj-icon" src="assets/icons/testsnapper-128.png" width="128" height="128" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3 id="ts-title">TestSnapper</h3>
+          <p class="one-liner">Record a UI test once. Get step-by-step documentation with screenshots.</p>
+          <p class="stackline">JavaScript · Chrome Manifest V3 · Webpack · Vitest · Playwright · docx · jsPDF · MIT licence</p>
+        </div>
+        <div class="proj-links">
+          <a class="btn primary" href="https://chromewebstore.google.com/detail/testsnapper/bmfadpkojaocmadfomifleaghfnipala" target="_blank" rel="noopener">Add to Chrome <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Nataraaj-Shanmugam/TestSnapper" target="_blank" rel="noopener">Source on GitHub <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <div class="proj-body">
+        <div class="spec-text">
+          <div class="spec-block">
+            <p class="label">Problem</p>
+            <p>Manual test cases, UAT evidence and bug reports all need exact steps and screenshots. Writing them by hand is slow, and screenshots can capture sensitive data.</p>
+          </div>
+          <div class="spec-block">
+            <p class="label">What I did</p>
+            <p>Built it end to end: recorder, review page, exports, tests, store listing and docs. Only committer: 140 commits since 30 Jul 2025, 101 of them with Claude Code as co-author. Published on the Chrome Web Store.</p>
+          </div>
+          <div class="spec-block">
+            <p class="label">Approach</p>
+            <ol class="approach">
+              <li><b>Privacy first.</b> No servers, account, analytics or network requests. Passwords, card numbers, security codes, ID numbers, dates of birth, phone numbers and email addresses are masked before saving. Screenshots are skipped while a sensitive field has focus.</li>
+              <li><b>Readable steps.</b> Field names come from labels, ARIA and nearby text; if none is found, it asks.</li>
+              <li><b>Resilient recording.</b> The service worker is the only owner of recording state and saves it on every change, so a recording survives a worker restart. Recovery after a browser restart since 1.1.0.</li>
+              <li><b>Tested like a product.</b> Vitest unit tests and a Playwright end-to-end suite that loads the built extension run in CI on every push and pull request. Vendored libraries are checked against pinned SHA-384 hashes.</li>
+            </ol>
+          </div>
+          <div class="spec-block enabled">
+            <p class="label">What it enabled</p>
+            <p>One run-through produces a Word, PDF, CSV, JSON or Markdown document with numbered steps, screenshots, Pass/Fail results and report details (test case ID, build, environment, ticket). “Copy steps” pastes into a ticket.</p>
+          </div>
+        </div>
+
+        <div class="figs">
+          <figure class="shot">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">TestSnapper · Review &amp; Refine</span></div>
+              <div class="shot-img">
+                <img src="assets/shots/testsnapper-review.png" width="1200" height="750" loading="lazy" decoding="async" alt="TestSnapper review page for a session named “Sign-in smoke test”: report fields for author, start and end time, test case ID TC-142, build 2.4.1, environment Staging and ticket QA-2281; result 5 passed, 0 failed; an Export Documentation button; and step 1, Navigate to the sign-in page, marked Pass.">
+                <span class="callout" style="--x:74%;--y:35%" aria-hidden="true"><svg width="1" height="1"><line x1="0" y1="0" x2="34" y2="-30"/></svg><b style="left:34px;top:-30px">1</b></span>
+                <span class="callout" style="--x:36%;--y:50.5%" aria-hidden="true"><svg width="1" height="1"><line x1="0" y1="0" x2="36" y2="-26"/></svg><b style="left:36px;top:-26px">2</b></span>
+                <span class="callout" style="--x:71%;--y:59%" aria-hidden="true"><svg width="1" height="1"><line x1="0" y1="0" x2="-34" y2="22"/></svg><b style="left:-34px;top:22px">3</b></span>
+              </div>
+            </div>
+            <figcaption><span class="fig-no">Fig. 3.1</span>Review page after a recording.
+              <ol class="notes">
+                <li>Report details: test case ID, build, environment, ticket.</li>
+                <li>Pass/Fail on every step, with totals.</li>
+                <li>Export to Word, PDF, CSV, JSON or Markdown.</li>
+              </ol>
+              <span class="src">Image: TestSnapper’s own walkthrough (docs/img), fictional demo data.</span>
+            </figcaption>
+          </figure>
+          <div class="row2">
+            <figure class="shot">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">Recording</span></div>
+                <div class="shot-img">
+                  <img src="assets/shots/testsnapper-recording.png" width="1200" height="750" loading="lazy" decoding="async" alt="A demo sign-in page being recorded: username qa_lead typed in, the password field focused, and TestSnapper’s small recording panel at the top with a timer and pause, screenshot and stop buttons.">
+                  <span class="callout" style="--x:50%;--y:32.5%" aria-hidden="true"><svg width="1" height="1"><line x1="0" y1="0" x2="30" y2="-26"/></svg><b style="left:30px;top:-26px">4</b></span>
+                </div>
+              </div>
+              <figcaption><span class="fig-no">Fig. 3.2</span>Recording a sign-in test.
+                <ol class="notes" start="4" style="counter-reset: nt 3"><li>Every click, entry and page change becomes a numbered step with a readable field name.</li></ol>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">Privacy Audit</span></div>
+                <div class="shot-img">
+                  <img src="assets/shots/testsnapper-privacy-audit.png" width="1200" height="750" loading="lazy" decoding="async" alt="TestSnapper Privacy Audit dialog: one value masked before saving, the Password field, stored as dots.">
+                  <span class="callout" style="--x:45%;--y:58%" aria-hidden="true"><svg width="1" height="1"><line x1="0" y1="0" x2="32" y2="22"/></svg><b style="left:32px;top:22px">5</b></span>
+                </div>
+              </div>
+              <figcaption><span class="fig-no">Fig. 3.3</span>Privacy Audit after a session.
+                <ol class="notes" style="counter-reset: nt 4"><li>Sensitive values are masked before they are saved.</li></ol>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev">
+        <table class="rev-table">
+          <caption>Revision history</caption>
+          <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td class="r">—</td><td class="d">Jul 2025</td><td>First commit</td></tr>
+            <tr><td class="r">1.0</td><td class="d">30 Nov 2025</td><td>First release</td></tr>
+            <tr><td class="r">1.1</td><td class="d">15 Dec 2025</td><td>Recovery after a browser restart</td></tr>
+            <tr><td class="r">1.1.3</td><td class="d">Feb 2026</td><td>Compressed storage, themes, undo/redo</td></tr>
+            <tr><td class="r">1.1.8</td><td class="d">26 Sep 2026</td><td>Pass/Fail, report details, screenshot masking, CI</td></tr>
+            <tr><td class="r">1.1.9</td><td class="d">28 Nov 2026</td><td>Project site with walkthrough and sample exports</td></tr>
+          </tbody>
+        </table>
+        <div class="handover">
+          <p class="label" style="margin:0">Hand-over documents</p>
+          <ul>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/TestSnapper/blob/master/DEVELOPER_GUIDE.md" target="_blank" rel="noopener">DEVELOPER_GUIDE.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/TestSnapper/blob/master/onboard.md" target="_blank" rel="noopener">onboard.md</a> (“your first day”)</li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/TestSnapper/blob/master/TEST_PLAN.md" target="_blank" rel="noopener">TEST_PLAN.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/TestSnapper/blob/master/RELEASE_GUIDE.md" target="_blank" rel="noopener">RELEASE_GUIDE.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/TestSnapper/blob/master/PRIVACY_POLICY.md" target="_blank" rel="noopener">PRIVACY_POLICY.md</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT BLOCK: copy this article to add a project -->
+    <article class="sheet project" id="curlcraft" aria-labelledby="cc-title">
+      <div class="sheet-head">
+        <p class="sheet-no" aria-hidden="true">04</p>
+        <div>
+          <p class="kicker">Sheet 04 · Project spec · Web app</p>
+          <h2 class="visually-hidden">Project: cURLCraft Assured</h2>
+        </div>
+        <dl class="title-block">
+          <div><dt>Sheet</dt><dd>04 / 08</dd></div>
+          <div><dt>Status</dt><dd>Live · Vercel (V2)</dd></div>
+          <div><dt>Source</dt><dd>CC · CC3 · VERCEL</dd></div>
+        </dl>
+      </div>
+
+      <header class="proj-head">
+        <img class="proj-icon" src="assets/icons/curlcraft.svg" width="128" height="128" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3 id="cc-title">cURLCraft Assured</h3>
+          <p class="one-liner">Paste a cURL command, edit the request visually, and get REST Assured + TestNG test code, POJOs and Maven dependencies.</p>
+          <p class="stackline">React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui (Radix) · Axios · Vercel · Backend: Python, FastAPI</p>
+        </div>
+        <div class="proj-links">
+          <a class="btn primary" href="https://curlcraftassured.vercel.app" target="_blank" rel="noopener">Open the app <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Nataraaj-Shanmugam/cURL-to-Code-Convertor-FrontEnd" target="_blank" rel="noopener">Source on GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          <p class="note">The backend sleeps when idle, so the first request can take a few minutes.</p>
+        </div>
+      </header>
+
+      <div class="proj-body">
+        <div class="spec-text">
+          <div class="spec-block">
+            <p class="label">Problem</p>
+            <p>API testers already have the request (“Copy as cURL” in Chrome DevTools or Postman). Turning it into a REST Assured test class, request POJOs and a pom.xml is repetitive hand work.</p>
+          </div>
+          <div class="spec-block">
+            <p class="label">What I did</p>
+            <p>Built the React + TypeScript web app and shipped it to production on Vercel. <mark class="confirm">[CONFIRM: did you also build the Python (FastAPI) backend that does the parsing and code generation? Its repository is private.]</mark></p>
+          </div>
+          <div class="spec-block">
+            <p class="label">Approach</p>
+            <ol class="approach">
+              <li><b>Parse everything a cURL command can carry:</b> method, URL, headers, query and path parameters, JSON, XML and form bodies, auth, cookies, SSL and network flags.</li>
+              <li><b>Edit before generating:</b> accordion sections, inline editing, a body tree for nested JSON, undo and redo.</li>
+              <li><b>Generate what a test project needs:</b> a full TestNG class or a single test method, Lombok POJOs (<code>@Data</code>, <code>@Builder</code>), and a full pom.xml or only the dependencies, for Java 8, 11, 17 or 21, with JSON or XML detected automatically.</li>
+              <li><b>Honest about a sleeping backend:</b> the app checks backend health, shows when it is warming up, and retries.</li>
+            </ol>
+          </div>
+          <div class="spec-block enabled">
+            <p class="label">What it enabled</p>
+            <p>From “Copy as cURL” to a REST Assured test class in a few clicks.</p>
+          </div>
+        </div>
+
+        <div class="figs" id="ccFigs">
+          <figure class="shot">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">curlcraftassured.vercel.app/editor</span></div>
+              <div class="shot-img">
+                <img src="assets/shots/curlcraft-editor.png" width="2880" height="1800" loading="lazy" decoding="async" alt="cURLCraft Assured visual editor showing a parsed POST request to api.example.com/users, with sections for request details, headers, query parameters, cookies and a JSON body tree.">
+              </div>
+            </div>
+            <figcaption><span class="fig-no">Fig. 4.1</span>The parsed request in the visual editor.
+              <span class="src">Rendered locally from the production (master) source; backend responses come from the project’s own test fixtures.</span>
+            </figcaption>
+          </figure>
+          <div class="row2">
+            <figure class="shot">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">/playground</span></div>
+                <div class="shot-img">
+                  <img src="assets/shots/curlcraft-playground.png" width="2880" height="1800" loading="lazy" decoding="async" alt="cURLCraft Assured playground with an example cURL command pasted: a POST to api.example.com/users with JSON content type, a bearer token header and a JSON body.">
+                </div>
+              </div>
+              <figcaption><span class="fig-no">Fig. 4.2</span>Paste a cURL command.
+                <span class="src">Rendered locally from source, demo data.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">Generate code</span></div>
+                <div class="shot-img">
+                  <img src="assets/shots/curlcraft-codegen.png" width="2880" height="1800" loading="lazy" decoding="async" alt="cURLCraft Assured code generation dialog showing generated REST Assured and TestNG test code in a tabbed preview.">
+                </div>
+              </div>
+              <figcaption><span class="fig-no">Fig. 4.3</span>Generated test code, POJO and pom.xml tabs.
+                <span class="src">Rendered locally from source; output from the project’s test fixtures.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="v3">
+        <span class="stamp">V3 · pre-release, not live</span>
+        <p>Postman Collection v2.1 and OpenAPI 3 import, a batch editor, secrets masked everywhere, and a test strategy to match: unit tests with a 90% coverage gate, Playwright end-to-end and axe accessibility suites, performance budgets, and a live full-stack suite against the real backend with a live test for every P0 and P1 row of a 136-row <a href="https://github.com/Nataraaj-Shanmugam/cURL-to-Code-Convertor-FrontEnd/blob/release/3.0/docs/testing/feature-matrix.md" target="_blank" rel="noopener">feature matrix</a>. 89 of 119 commits on this branch have Claude Code as co-author. <mark class="confirm">[CONFIRM: OK to describe V3 as “in pre-release” before it ships?]</mark></p>
+      </div>
+
+      <div class="rev">
+        <table class="rev-table">
+          <caption>Revision history</caption>
+          <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td class="r">—</td><td class="d">Sep 2025</td><td>First commit</td></tr>
+            <tr><td class="r">V1</td><td class="d">Oct 2025</td><td>Code generation</td></tr>
+            <tr><td class="r">V2</td><td class="d">Nov–Dec 2025</td><td>Visual editor, POJO and POM generation, XML support</td></tr>
+            <tr><td class="r">V2</td><td class="d">31 Dec 2025</td><td>Live in production on Vercel</td></tr>
+            <tr><td class="r">V3</td><td class="d">Oct–Nov 2026</td><td>Pre-release: importers, batch editor, secrets handling, test and performance suites</td></tr>
+          </tbody>
+        </table>
+        <div class="handover">
+          <p class="label" style="margin:0">Production details</p>
+          <ul>
+            <li>https://curlcraftassured.vercel.app</li>
+            <li>Vercel · framework Vite · region iad1</li>
+            <li>Built 31 Dec 2025 from branch preprod</li>
+          </ul>
+          <p>Only the production link is shown: preview links in this project need a Vercel login.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT BLOCK: copy this article to add a project -->
+    <article class="sheet project" id="splicetap" aria-labelledby="st-title">
+      <div class="sheet-head">
+        <p class="sheet-no" aria-hidden="true">05</p>
+        <div>
+          <p class="kicker">Sheet 05 · Project spec · Chrome extension</p>
+          <h2 class="visually-hidden">Project: SpliceTap</h2>
+        </div>
+        <dl class="title-block">
+          <div><dt>Sheet</dt><dd>05 / 08</dd></div>
+          <div><dt>Status</dt><dd>Chrome Web Store</dd></div>
+          <div><dt>Source</dt><dd>ST README · FINDINGS · PARITY</dd></div>
+        </dl>
+      </div>
+
+      <header class="proj-head">
+        <img class="proj-icon" src="assets/icons/splicetap-128.png" width="128" height="128" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3 id="st-title">SpliceTap</h3>
+          <p class="one-liner">Mock, block, delay, redirect and rewrite any API call, right in your browser. No proxy. No backend changes.</p>
+          <p class="stackline">JavaScript · Chrome Manifest V3 · declarativeNetRequest · Jest · Puppeteer (headless Chrome) · axe-core · MIT licence</p>
+        </div>
+        <div class="proj-links">
+          <a class="btn primary" href="https://chromewebstore.google.com/detail/splicetap/fmchagcoihkdmocbfjfijlenagahogdg" target="_blank" rel="noopener">Add to Chrome <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Nataraaj-Shanmugam/SpliceTap" target="_blank" rel="noopener">Source on GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          <p class="note"><mark class="confirm">[CONFIRM: is the store listing live, and since when? The README still says “coming soon”.]</mark></p>
+        </div>
+      </header>
+
+      <div class="proj-body">
+        <div class="spec-text">
+          <div class="spec-block">
+            <p class="label">Problem</p>
+            <p>Front-end and test work stalls when an endpoint isn’t built yet, an error path won’t reproduce, or the network is too fast to catch a loading state.</p>
+          </div>
+          <div class="spec-block">
+            <p class="label">What I did</p>
+            <p>Designed and built the extension as its only committer: 57 commits since 21 Aug 2025, 55 of them with Claude Code as co-author. Ran a structured pre-release review and fixed what it found before publishing.</p>
+          </div>
+          <div class="spec-block">
+            <p class="label">Approach</p>
+            <ol class="approach">
+              <li><b>Two interception layers.</b> In-page fetch/XHR interception for mock, block, delay and redirect; Chrome’s declarativeNetRequest for header and query-parameter rules on the wire.</li>
+              <li><b>One copy of the logic.</b> The matcher, placeholder engine and JSON Merge Patch are shared modules loaded in the page, the service worker and the unit tests, so they cannot drift.</li>
+              <li><b>Safe by default.</b> Rules and logs stay on your device. Capture keeps at most 25 responses of up to 100 KB in session storage, with a REC badge. Chaos mode shows a CHAOS badge. The CORS template is scoped to localhost.</li>
+              <li><b>Stabilized before release.</b> A seven-perspective review (security, Web Store compliance, QA, performance, accessibility and UX, code quality, product) found 57 issues: 53 fixed, 4 declined with the reasons recorded. A headless suite that loads the real extension in Chrome then found 14 more, and a feature-by-feature comparison with Requestly found 12 more. All are fixed. Every parity claim is backed by a headless test. <mark class="confirm">[CONFIRM: were the seven reviewers Claude agents you set up?]</mark></li>
+            </ol>
+          </div>
+          <div class="spec-block enabled">
+            <p class="label">What it enabled</p>
+            <p>Test empty, error and slow states, or build against an API that doesn’t exist yet, without touching the backend or running a proxy.</p>
+          </div>
+        </div>
+
+        <div class="figs" id="stFigs">
+          <figure class="shot">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">SpliceTap · rule editor</span></div>
+              <div class="shot-img">
+                <img src="assets/shots/splicetap-editor.png" width="2560" height="1600" loading="lazy" decoding="async" alt="SpliceTap rule editor with a mock rule open: method, URL pattern and a JSON response body using placeholders.">
+              </div>
+            </div>
+            <figcaption><span class="fig-no">Fig. 5.1</span>The rule editor with a mock rule open.
+              <span class="src">Rendered locally from the source with the real unpacked extension; demo rules seeded for the screenshot.</span>
+            </figcaption>
+          </figure>
+          <div class="row2">
+            <figure class="shot tall">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">Toolbar popup</span></div>
+                <div class="shot-img">
+                  <img src="assets/shots/splicetap-popup.png" width="840" height="1280" loading="lazy" decoding="async" alt="SpliceTap toolbar popup listing demo rules of different types.">
+                </div>
+              </div>
+              <figcaption><span class="fig-no">Fig. 5.2</span>Rules in the toolbar popup.
+                <span class="src">Rendered locally from source, demo rules.</span></figcaption>
+            </figure>
+            <div class="featlist-wrap">
+              <p class="label">Specification</p>
+              <dl class="featlist">
+                <div><dt>Rule types</dt><dd>Mock, Block, Delay, Redirect, Modify Headers, Query Params</dd></div>
+                <div><dt>Mocking</dt><dd>Static, or patch the real response (RFC 7386 JSON Merge Patch)</dd></div>
+                <div><dt>Matching</dt><dd>Wildcard, regex and substring URLs, header conditions, GraphQL <code>operationName</code></dd></div>
+                <div><dt>Data</dt><dd>14 dynamic placeholders</dd></div>
+                <div><dt>Workflow</dt><dd>DevTools panel log · capture a real response into a mock or patch rule · chaos mode · 7 rule templates · import and export</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev">
+        <table class="rev-table">
+          <caption>Revision history</caption>
+          <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td class="r">—</td><td class="d">Aug 2025</td><td>First commit</td></tr>
+            <tr><td class="r">Review</td><td class="d">28 Aug 2026</td><td>Pre-release review: 57 findings</td></tr>
+            <tr><td class="r">Pass 2–3</td><td class="d">10 Oct 2026</td><td>Headless suite and Requestly comparison: 26 more bugs found and fixed</td></tr>
+            <tr><td class="r">Store</td><td class="d"><mark class="confirm">[CONFIRM: date]</mark></td><td>Chrome Web Store listing</td></tr>
+          </tbody>
+        </table>
+        <div class="handover">
+          <p class="label" style="margin:0">Hand-over documents</p>
+          <ul>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap#technical-details" target="_blank" rel="noopener">README: architecture</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap/blob/master/PERMISSIONS.md" target="_blank" rel="noopener">PERMISSIONS.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap/blob/master/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap/blob/master/PARITY.md" target="_blank" rel="noopener">PARITY.md</a></li>
+            <li><a href="https://github.com/Nataraaj-Shanmugam/SpliceTap/blob/master/FINDINGS.md" target="_blank" rel="noopener">FINDINGS.md</a></li>
+          </ul>
+          <p><code>build.sh</code> packages only the files the manifest references.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ===================== 06 HOW I WORK ===================== -->
+  <section class="sheet" id="how-i-work" aria-labelledby="hiw-title">
+    <div class="sheet-head">
+      <p class="sheet-no" aria-hidden="true">06</p>
+      <div>
+        <p class="kicker">Sheet 06 · Process drawing</p>
+        <h2 id="hiw-title">How I work</h2>
+      </div>
+      <dl class="title-block">
+        <div><dt>Sheet</dt><dd>06 / 08</dd></div>
+        <div><dt>Drawing</dt><dd>Process</dd></div>
+        <div><dt>Source</dt><dd>SITE · TS · ST · GIT</dd></div>
+      </dl>
+    </div>
+    <p class="process-intro reveal">I take a system from its starting point, shape it, stabilize it, hand it over with clear documentation, then move to the next challenge. Evidence for each stage:</p>
+
+    <div class="process reveal">
+      <ol class="stations">
+        <li class="station">
+          <span class="dot" aria-hidden="true">01</span>
+          <h3>Start</h3>
+          <ul>
+            <li>Building a QA function from scratch: strategy, hiring and tooling.<span class="src">Current role</span></li>
+            <li>Each tool on this page went from a first commit to the Chrome Web Store or production.<span class="src">Sheets 03–05</span></li>
+          </ul>
+        </li>
+        <li class="station">
+          <span class="dot" aria-hidden="true">02</span>
+          <h3>Shape</h3>
+          <ul>
+            <li>Architected a self-healing TDD framework (PhonePe) and a Salesforce BDD framework (Verizon).<span class="src">Career</span></li>
+            <li>SpliceTap’s two-layer interception design.<span class="src">Sheet 05</span></li>
+          </ul>
+        </li>
+        <li class="station">
+          <span class="dot" aria-hidden="true">03</span>
+          <h3>Stabilize</h3>
+          <ul>
+            <li>Coverage 40% → 95% and regression time down 61% on a 5M+ user platform.<span class="src">Career, 2021–2024</span></li>
+            <li>SpliceTap: 57 review findings and 26 more bugs found and fixed before release.<span class="src">FINDINGS.md · PARITY.md</span></li>
+          </ul>
+        </li>
+        <li class="station">
+          <span class="dot" aria-hidden="true">04</span>
+          <h3>Hand over</h3>
+          <ul>
+            <li>TestSnapper ships a developer guide, a first-day onboarding guide, a test plan and a release guide.<span class="src">Sheet 03</span></li>
+            <li>Mentored 10+ engineers.<span class="src">Career, 2015–2019</span></li>
+          </ul>
+        </li>
+        <li class="station next">
+          <span class="dot" aria-hidden="true">05</span>
+          <h3>Next</h3>
+          <ul>
+            <li>Now: AI-enabled test engineering with Claude.<span class="src">Sheet 02</span></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <p class="label" style="margin-top:8px">Reviewer notes · LinkedIn recommendations, verbatim excerpts</p>
+    <div class="notes-grid reveal">
+      <figure class="rnote">
+        <p class="rn-k">Note 1</p>
+        <blockquote>“He doesn’t just provide answers — he teaches how to think.”</blockquote>
+        <figcaption><b>Praveen Krishnamoorthy</b>, Engineering Manager, HighLevel</figcaption>
+      </figure>
+      <figure class="rnote">
+        <p class="rn-k">Note 2</p>
+        <blockquote>“His contributions are not limited to quality assurance; he plays a key role in project and people management, driving efficiency, fostering collaboration, and ensuring smooth execution of deliverables.”</blockquote>
+        <figcaption><b>Lakshminarayanan Ganesan</b>, Lead SDET, Freshworks</figcaption>
+      </figure>
+      <figure class="rnote">
+        <p class="rn-k">Note 3</p>
+        <blockquote>“He played a pivotal role in our BDD framework, ensuring our regression and functional testing suites were both robust and scalable.”</blockquote>
+        <figcaption><b>HariVenkata Lakshmi Kumar Mynampati</b>, Manager, Verizon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 07 CAREER ===================== -->
+  <section class="sheet" id="career" aria-labelledby="career-title">
+    <div class="sheet-head">
+      <p class="sheet-no" aria-hidden="true">07</p>
+      <div>
+        <p class="kicker">Sheet 07 · Time axis and bill of materials</p>
+        <h2 id="career-title">Career: 11+ years in test engineering</h2>
+      </div>
+      <dl class="title-block">
+        <div><dt>Sheet</dt><dd>07 / 08</dd></div>
+        <div><dt>Scale</dt><dd>2015 → now</dd></div>
+        <div><dt>Source</dt><dd>SITE experience · skills</dd></div>
+      </dl>
+    </div>
+
+    <div class="axis reveal" aria-hidden="true">
+      <div class="axis-track">
+        <div class="axis-line"></div>
+        <div class="seg" style="left:0%;width:38.8%"><b>1</b></div>
+        <div class="seg" style="left:39.6%;width:12.2%"><b>2</b></div>
+        <div class="seg" style="left:51.8%;width:27.3%"><b>3</b></div>
+        <div class="seg now" style="left:79.1%;width:20.9%"><b>4</b></div>
+        <span class="tick" style="left:0%"><span>2015</span></span>
+        <span class="tick" style="left:22.9%"><span>2018</span></span>
+        <span class="tick" style="left:40.2%"><span>2020</span></span>
+        <span class="tick" style="left:57.5%"><span>2022</span></span>
+        <span class="tick" style="left:74.8%"><span>2024</span></span>
+        <span class="tick" style="left:92.1%"><span>2026</span></span>
+      </div>
+    </div>
+
+    <ol class="roles reveal">
+      <li class="role">
+        <p class="rk"><i aria-hidden="true">1</i>2015 – 2019 · Chennai</p>
+        <h3>Software Associate, Programmer Analyst</h3>
+        <p class="co">Cognizant Technology Solutions</p>
+        <p class="d">Automated 2,184 end-to-end tests and maintained 4,700+ Selenium suites. Mentored 10+ engineers.</p>
+      </li>
+      <li class="role">
+        <p class="rk"><i aria-hidden="true">2</i>2019 – 2021 · Chennai</p>
+        <h3>Member of Technical Staff II</h3>
+        <p class="co">Verizon Data Services India</p>
+        <p class="d">Led a 4-engineer team that automated 1,124 end-to-end scenarios with Selenium and REST Assured. Architected a Salesforce BDD framework (Cucumber + TestNG).</p>
+      </li>
+      <li class="role">
+        <p class="rk"><i aria-hidden="true">3</i>2021 – 2024 · Bengaluru</p>
+        <h3>Lead SDET</h3>
+        <p class="co">Share.Market by PhonePe</p>
+        <p class="d">Led 3 QA pods (7 engineers) on a 5M+ user stock-trading platform. Architected a self-healing TDD framework with automatic recovery for flaky tests. Coverage from 40% to 95%; regression time down 61%.</p>
+      </li>
+      <li class="role">
+        <p class="rk"><i aria-hidden="true">4</i>2024 – now · Bengaluru</p>
+        <h3>Lead SDET</h3>
+        <p class="co">Kotak Mahindra Bank</p>
+        <p class="d">Building the QA function from scratch: strategy, hiring and tooling. Leads an 8-member team.</p>
+      </li>
+    </ol>
+    <div class="career-notes confirm-only">
+      <p style="margin:0"><mark class="confirm">[CONFIRM: keep the current employer’s name? The Claude section names no employer, but the Claude work is at your current job, so a reader could link them.]</mark></p>
+      <p style="margin:0"><mark class="confirm">[CONFIRM: are these numbers, copied from your current site, still accurate and defensible?]</mark></p>
+    </div>
+
+    <div class="bom-head">
+      <h3>Bill of materials: what I work with, and where it shows</h3>
+      <p>No scores, only evidence.</p>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table class="bom">
+        <caption class="visually-hidden">Skills by area, with where each one shows on this page</caption>
+        <thead><tr><th scope="col" class="item">Item</th><th scope="col">Area</th><th scope="col">Components</th><th scope="col">Where it shows</th></tr></thead>
+        <tbody>
+          <tr><td class="item">01</td><th scope="row">AI and agents</th><td>Claude plugins, skills and agents; MCP (Appium MCP); agent-browser</td><td class="w">Claude system (sheet 02)</td></tr>
+          <tr><td class="item">02</td><th scope="row">AI-assisted engineering</th><td>Claude Code as a coding partner</td><td class="w">Co-author trailers: TestSnapper 101/140 commits, SpliceTap 55/57, cURLCraft V3 89/119</td></tr>
+          <tr><td class="item">03</td><th scope="row">Test automation</th><td>Java, Selenium WebDriver, TestNG, Cucumber BDD, REST Assured, Appium</td><td class="w">Career; cURLCraft output</td></tr>
+          <tr><td class="item">04</td><th scope="row">Test tooling for my own products</th><td>Playwright, Puppeteer, Vitest, Jest, axe-core</td><td class="w">TestSnapper, SpliceTap, cURLCraft V3</td></tr>
+          <tr><td class="item">05</td><th scope="row">Building tools</th><td>Chrome Extensions (Manifest V3), React + TypeScript, Vite</td><td class="w">All three projects</td></tr>
+          <tr><td class="item">06</td><th scope="row">Delivery</th><td>Jenkins, GitHub Actions, Docker, AWS, Vercel</td><td class="w">Career; TestSnapper CI; cURLCraft hosting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== 08 CONTACT ===================== -->
+  <section class="sheet" id="contact" aria-labelledby="contact-title">
+    <div class="sheet-head">
+      <p class="sheet-no" aria-hidden="true">08</p>
+      <div>
+        <p class="kicker">Sheet 08 · Contact</p>
+        <h2 id="contact-title">Let’s talk</h2>
+      </div>
+      <dl class="title-block">
+        <div><dt>Sheet</dt><dd>08 / 08</dd></div>
+        <div><dt>Location</dt><dd>Bengaluru, India</dd></div>
+        <div><dt>Source</dt><dd>SITE contact</dd></div>
+      </dl>
+    </div>
+
+    <div class="contact-card reveal">
+      <div class="contact-main">
+        <div>
+          <h3>Hiring for an AI SDET Architect role?</h3>
+          <p>I’m a Lead SDET who builds AI-enabled test engineering systems with Claude, and testing tools you can try. Email is the fastest way to reach me.</p>
+          <p>Need a testing tool built, or help setting up AI-assisted test engineering? <mark class="confirm">[CONFIRM: are you open to freelance or consulting work, and what kind?]</mark></p>
+        </div>
+        <ul class="contact-links">
+          <li><a href="mailto:nataraajshanmugam08@gmail.com"><span class="k">Email</span><span class="v">nataraajshanmugam08@gmail.com</span><span class="a" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.linkedin.com/in/nataraajshanmugam-sdet" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">nataraajshanmugam-sdet</span><span class="a" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Nataraaj-Shanmugam" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Nataraaj-Shanmugam</span><span class="a" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <dl class="tb-strip">
+        <div><dt>Drawn by</dt><dd>Nataraaj Shanmugam</dd></div>
+        <div><dt>Role</dt><dd>Lead SDET</dd></div>
+        <div><dt>Open to</dt><dd>AI SDET Architect roles</dd></div>
+        <div><dt>Rev</dt><dd>1 Dec 2026 · concept</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>Concept A of 3 · <a href="index.html">← all concepts</a></span>
+    <span>Exploration round · facts and sources in <a href="CONTENT.md">CONTENT.md</a></span>
+  </div>
+</footer>
+
+<button class="confirm-toggle" type="button" id="confirmToggle" aria-pressed="false">Hide [CONFIRM] notes</button>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var reduce = doc.classList.contains('reduced');
+
+  /* ---------- CONFIRM toggle ---------- */
+  var ct = document.getElementById('confirmToggle');
+  ct.addEventListener('click', function () {
+    var on = ct.getAttribute('aria-pressed') !== 'true';
+    ct.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('hide-confirm', on);
+    ct.textContent = on ? 'Show [CONFIRM] notes' : 'Hide [CONFIRM] notes';
+    if (window.__layoutStack) window.__layoutStack();
+  });
+
+  /* ---------- Drawing index: mobile menu ---------- */
+  var btn = document.getElementById('indexBtn');
+  var nav = document.getElementById('drawingIndex');
+  function closeMenu(focusBtn) {
+    document.body.classList.remove('index-open');
+    btn.setAttribute('aria-expanded', 'false');
+    if (focusBtn) btn.focus();
+  }
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    document.body.classList.toggle('index-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { var first = nav.querySelector('ol a'); if (first) first.focus(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('index-open')) closeMenu(true);
+  });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('index-open')) return;
+    if (nav.contains(e.target) || btn.contains(e.target)) return;
+    closeMenu(false);
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') && document.body.classList.contains('index-open')) closeMenu(false);
+  });
+
+  /* ---------- Active sheet in the index ---------- */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('ol a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id) {
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (byId[id]) byId[id].setAttribute('aria-current', 'true');
+  }
+  if ('IntersectionObserver' in window) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+  }
+  setActive('overview');
+
+  /* ---------- Reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var rObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rObs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    reveals.forEach(function (el) { rObs.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Flow drawing: edges draw in ---------- */
+  var svg = document.getElementById('flowSvg');
+  if (svg && !reduce && 'IntersectionObserver' in window) {
+    try {
+      var solid = Array.prototype.slice.call(svg.querySelectorAll('.e.draw'));
+      solid.forEach(function (p) {
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = len + ' ' + len;
+        p.style.strokeDashoffset = String(len);
+      });
+      var fObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          solid.forEach(function (p, i) { p.style.transitionDelay = (i * 45) + 'ms'; p.style.strokeDashoffset = '0'; });
+          svg.classList.add('drawn');
+          fObs.disconnect();
+        });
+      }, { threshold: 0.2 });
+      fObs.observe(svg);
+    } catch (e) { svg.classList.add('drawn'); }
+  } else if (svg) { svg.classList.add('drawn'); }
+
+  /* ---------- Fig. 1: exploded axonometric stack ---------- */
+  var fig = document.getElementById('stackFig');
+  var explodeBtn = document.getElementById('explodeBtn');
+  if (!fig) return;
+  if (doc.classList.contains('no-3d')) { explodeBtn.hidden = true; return; }
+
+  try {
+    var stage = fig.querySelector('.stack-stage');
+    var model = fig.querySelector('.model');
+    var tilt = fig.querySelector('.stack-tilt');
+    var list = fig.querySelector('.stack-list');
+    var leaders = fig.querySelector('.stack-leaders');
+    var balloons = fig.querySelector('.stack-balloons');
+    var slabs = Array.prototype.slice.call(fig.querySelectorAll('.slab'));
+    var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+    var slabByLayer = {};
+    slabs.forEach(function (s) { slabByLayer[s.getAttribute('data-layer')] = s; });
+    var exploded = false;
+
+    function sizeModel() {
+      var w = stage.clientWidth;
+      var beside = w >= 440;
+      fig.classList.toggle('labels-beside', beside);
+      var modelW = beside ? Math.max(0, w - Math.max(176, w * 0.44) - 22) : w;
+      var W = Math.round(Math.max(104, Math.min(212, modelW * (beside ? 0.64 : 0.42))));
+      fig.style.setProperty('--W', W + 'px');
+      return beside;
+    }
+
+    function layout() {
+      var beside = sizeModel();
+      var sr = stage.getBoundingClientRect();
+      var anchors = {};
+      slabs.forEach(function (s) {
+        var a = s.querySelector('.anchor').getBoundingClientRect();
+        anchors[s.getAttribute('data-layer')] = { x: a.left - sr.left, y: a.top - sr.top };
+      });
+      var paths = '';
+      if (beside) {
+        balloons.innerHTML = '';
+        var lr = list.getBoundingClientRect();
+        var lx = lr.left - sr.left, ltop = lr.top - sr.top;
+        var prev = -Infinity;
+        items.forEach(function (li) {
+          var a = anchors[li.getAttribute('data-layer')];
+          var h = li.offsetHeight;
+          var top = Math.max(a.y - ltop - 11, prev + 10);
+          li.style.top = top + 'px';
+          prev = top + h;
+          var ly = ltop + top + 11;
+          paths += '<path d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'H' + (a.x + 10).toFixed(1) + 'L' + (lx - 14).toFixed(1) + ' ' + ly.toFixed(1) + 'H' + (lx - 4).toFixed(1) + '"/>' +
+                   '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="3.2"/>';
+        });
+        list.style.height = Math.max(prev, model.offsetHeight) + 'px';
+      } else {
+        list.style.height = '';
+        items.forEach(function (li) { li.style.top = ''; });
+        var mr = model.getBoundingClientRect();
+        var bx = mr.right - sr.left - 16;
+        var prevB = -Infinity, html = '';
+        items.forEach(function (li) {
+          var a = anchors[li.getAttribute('data-layer')];
+          var by = Math.max(a.y, prevB + 26);
+          prevB = by;
+          paths += '<path d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'H' + (a.x + 8).toFixed(1) + 'L' + (bx - 16).toFixed(1) + ' ' + by.toFixed(1) + 'H' + (bx - 11).toFixed(1) + '"/>' +
+                   '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="2.6"/>';
+          html += '<span class="balloon" style="left:' + (bx - 11).toFixed(1) + 'px;top:' + (by - 11).toFixed(1) + 'px">' + li.querySelector('.ln').textContent + '</span>';
+        });
+        balloons.innerHTML = html;
+      }
+      leaders.setAttribute('viewBox', '0 0 ' + sr.width.toFixed(1) + ' ' + sr.height.toFixed(1));
+      leaders.innerHTML = paths;
+    }
+    window.__layoutStack = layout;
+
+    var animUntil = 0, rafId = 0;
+    function animateLayout(ms) {
+      animUntil = Math.max(animUntil, performance.now() + ms);
+      if (rafId) return;
+      var tick = function () {
+        layout();
+        if (performance.now() < animUntil) rafId = requestAnimationFrame(tick);
+        else { rafId = 0; layout(); }
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function setExploded(on) {
+      exploded = on;
+      fig.classList.toggle('is-exploded', on);
+      explodeBtn.setAttribute('aria-pressed', String(on));
+      if (reduce) layout(); else animateLayout(1500);
+    }
+    explodeBtn.addEventListener('click', function () { setExploded(!exploded); });
+
+    // highlight a layer from its label
+    items.forEach(function (li) {
+      var s = slabByLayer[li.getAttribute('data-layer')];
+      li.addEventListener('mouseenter', function () { s.classList.add('hl'); li.classList.add('hl'); });
+      li.addEventListener('mouseleave', function () { s.classList.remove('hl'); li.classList.remove('hl'); });
+    });
+
+    if (reduce) {
+      setExploded(true);
+    } else {
+      setExploded(false);
+      if ('IntersectionObserver' in window) {
+        var sObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { setTimeout(function () { setExploded(true); }, 250); sObs.disconnect(); }
+          });
+        }, { threshold: 0.35 });
+        sObs.observe(fig);
+      } else { setExploded(true); }
+
+      // subtle pointer tilt (fine pointers only)
+      if (window.matchMedia && matchMedia('(pointer: fine)').matches) {
+        var pend = false, tx = 0, ty = 0;
+        fig.addEventListener('pointermove', function (e) {
+          var r = model.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          if (pend) return; pend = true;
+          requestAnimationFrame(function () {
+            pend = false;
+            tilt.style.transform = 'rotateX(' + (-ty * 4).toFixed(2) + 'deg) rotateY(' + (tx * 6).toFixed(2) + 'deg)';
+            animateLayout(520);
+          });
+        });
+        fig.addEventListener('pointerleave', function () { tilt.style.transform = ''; animateLayout(600); });
+      }
+    }
+
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    window.addEventListener('load', layout);
+    layout();
+  } catch (err) {
+    doc.classList.add('no-3d');
+    if (explodeBtn) explodeBtn.hidden = true;
+  }
+})();
+</script>
+<script>
+/* Reveal safety net: content never stays hidden once the reader is at or past it
+   (fast jumps, find-in-page, print, full-page capture). */
+(function () {
+  var CLS = 'in';
+  function sweep() {
+    var vh = window.innerHeight || 800;
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal:not(.' + CLS + ')'), function (el) {
+      if (el.getBoundingClientRect().top < vh) el.classList.add(CLS);
+    });
+  }
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; sweep(); });
+  }, { passive: true });
+  window.addEventListener('hashchange', sweep);
+  window.addEventListener('load', sweep);
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add(CLS); });
+  });
+})();
+</script>
+<script>
+/* Show the floating review controls only after the reader leaves the first screen. */
+(function () {
+  var el = document.querySelector('.confirm-toggle');
+  if (!el) return;
+  function update() { el.classList.toggle('review-hidden', (window.scrollY || window.pageYOffset || 0) < window.innerHeight * 0.6); }
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

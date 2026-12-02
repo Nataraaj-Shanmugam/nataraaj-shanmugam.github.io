@@ -172,7 +172,8 @@ copying one block. No layout change is needed.
 | Stack | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui (Radix), Axios, Vercel. Backend: Python, FastAPI. | `CC` package.json, `CC3` README |
 | Links | App (production): https://curlcraftassured.vercel.app · GitHub: https://github.com/Nataraaj-Shanmugam/cURL-to-Code-Convertor-FrontEnd | `VERCEL`, `USER` |
 | Note shown to visitors | "The backend sleeps when idle, so the first request can take a few minutes." | `CC` README "Known issues" |
-| Screenshots | `assets/shots/curlcraft-*.png`, rendered locally from the `master` (production) code. Backend responses mocked with the project's own test fixtures (`CC3` e2e/fixtures.ts) because the backend is private and unreachable from here | `CC`, `CC3` |
+| Screenshots | `assets/shots/curlcraft-{playground,editor,codegen}.png`, rendered locally from a production-mode build of `master` (the code that is live). Backend responses come from the project's own test fixtures (`mockApi()` in `CC3` e2e/fixtures.ts) because the backend is private and unreachable from here. No phone-width shot: the `master` build overflows sideways at 390 px | `CC`, `CC3` |
+| Name spelling | The concepts use "cURLCraft Assured" (your brief and the V3 social image). The live UI says "CurlCraft Assured" and its browser tab title is "Modernized Frontend" | `USER`, `CC`, `CC3` |
 
 **Production URL used: https://curlcraftassured.vercel.app** (not the preview link). Details from
 Vercel: project `curl_craft_assured`, framework Vite, region `iad1`. The live production
@@ -200,7 +201,7 @@ this project are behind Vercel Authentication, so recruiters could not open it.
 | Hand-over docs | README architecture section, CONTRIBUTING.md, PERMISSIONS.md, PRIVACY.md, PARITY.md, FINDINGS.md. `build.sh` packages only the files the manifest references. | `ST` repository |
 | Stack | JavaScript, Chrome Manifest V3, declarativeNetRequest, Jest, Puppeteer (headless Chrome), axe-core. MIT licence. | `ST` package.json, LICENSE |
 | Links | Chrome Web Store: https://chromewebstore.google.com/detail/splicetap/fmchagcoihkdmocbfjfijlenagahogdg · GitHub: https://github.com/Nataraaj-Shanmugam/SpliceTap | `USER`, `ST` README |
-| Screenshots | `assets/shots/splicetap-*.png`, rendered locally from the `master` code with the real unpacked extension; the rules shown are demo rules seeded for the screenshot | `ST` |
+| Screenshots | `assets/shots/splicetap-{popup,editor,devtools,overlay}.png`, rendered locally from `master` with the real unpacked extension in Chromium. The six rules are demo rules seeded for the screenshots; the hit counts and the DevTools log come from real interceptions on a local demo page that calls `api.example.com` | `ST` |
 
 ---
 
